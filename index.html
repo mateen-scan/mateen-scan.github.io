@@ -281,8 +281,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .shx{white-space:nowrap;flex:none;margin-left:auto;min-height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--walnut);font-weight:700;font-size:13px}
 .shq{padding:8px 18px 6px;font-size:13px;font-weight:700;color:var(--walnut)}
 .dd{position:relative;margin:2px 16px 0}
-.dd select option,select optgroup{color:#2B1D14!important;background:#fff!important;-webkit-text-fill-color:#2B1D14}
-select{color-scheme:light only;width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:700;color:var(--walnut);background:#fff;border:2px solid var(--walnut);border-radius:14px;padding:14px 44px 14px 14px}
+select option,select optgroup{color:#2B1D14!important;background:#fff!important;-webkit-text-fill-color:#2B1D14}
+.dd select{color-scheme:light only;width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:700;color:var(--walnut);background:#fff;border:2px solid var(--walnut);border-radius:14px;padding:14px 44px 14px 14px}
 .dd #stgsel{color:transparent}
 .ddv{position:absolute;left:16px;right:44px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px;font-weight:700;color:var(--walnut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rs{font-style:normal;color:#D7262E;margin-right:4px}
@@ -1105,7 +1105,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261205200130';
+var BUILD='20261205200306';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
