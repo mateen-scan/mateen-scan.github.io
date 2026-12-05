@@ -455,7 +455,11 @@ function parse(t){t=String(t||'').trim().toUpperCase().replace(/\s+/g,'');var m=
 /* owner 03/12/2026: ID cards · the worker scans his card → picks his stage from the list → only that stage's codes are saved, with his name.
    Defaults: cutting IMRAN · drilling MUHEEM · balancing DIYAA · edge banding SUHAIL · the rest are OPEN (any worker) until assigned in Admin → Assign */
 var EMP={'MT-EMP-01':['IMRAN','Cutting supervisor'],'MT-EMP-02':['MUHEEM','Drilling'],'MT-EMP-03':['DIYAA','Balancing'],'MT-EMP-04':['SUHAIL','Shoreet'],'MT-EMP-05':['ABU AL-BASHAR','Production team'],
-  'MT-EMP-06':['FAHIM','Production team'],'MT-EMP-07':['ARMAN','Production team'],'MT-EMP-08':['MIZAN','Production team'],'MT-EMP-09':['MUBTASIM','Production team']};
+  'MT-EMP-06':['FAHIM','Production team'],'MT-EMP-07':['ARMAN','Production team'],'MT-EMP-08':['MIZAN','Production team'],'MT-EMP-09':['MUBTASIM','Production team'],
+  'MT-EMP-10':['RAMI','PKG wrapping']};
+/* owner 05/12/2026: RAMI is for PKG wrapping only (code K3) · he shows only under Packing and his name saves nothing else */
+var ONLY={'MT-EMP-10':'PKG'};
+function okFor(id,key){var o=ONLY[id];if(!o)return true;if(key===o)return true;var g=grpOf(key);return !!(g&&g[0]===key&&g[1].indexOf(o)>=0)}
 var SK=[['C1',['P1'],'Tab cutting'],['C2',['P2'],'Body & base cutting'],['C3',['P3'],'Back & decor cutting'],['D1',['P4'],'Drilling'],['B1',['P5'],'Tab balancing'],['B2',['P9'],'Base balancing'],['B3',['P8'],'Body balancing'],
   ['S1',['P6'],'Tab Shoreet'],['S2',['PA'],'Base Shoreet'],['S3',['P7'],'Body Shoreet'],['BIT',['CL'],'Long cladding'],['IK',['IK'],'IKEA design'],['LD',['LD'],'LED in top'],['ACC',['AC'],'Accessories'],
   ['K1',['K1'],'Tab wrapping'],['K2',['K2'],'Body filling'],['K3',['KF'],'Body box wrapping'],['PKG',['K3'],'PKG wrapping'],['AWB',['W1','W2','W3','W4','W5','W6'],'Waybill boxes']];
@@ -506,6 +510,7 @@ function wrongSec(sec,msg){ntfAdd('bad','Wrong section · '+sec,msg+' Nothing wa
 var GRP=[['Cutting',['C1','C2','C3']],['Drilling',['D1']],['Balancing',['B1','B2','B3']],['Shoreet',['S1','S2','S3']],['Extras',['BIT','IK','LD','ACC']],['Packing',['K1','K2','K3','PKG']]];
 function grpOf(key){for(var i=0;i<GRP.length;i++)if(GRP[i][1].indexOf(key)>=0||GRP[i][0]===key)return GRP[i];return null}
 function grpWho(g){var s={},L=[];g[1].forEach(function(x){(asg()[x]||[]).forEach(function(id){if(!s[id]){s[id]=1;L.push(id)}})});return L}
+function whoOpts(c,key){return Object.keys(EMP).filter(function(id){return !ONLY[id]||(key&&okFor(id,key))}).map(function(id){return '<option value="'+id+'">'+esc(EMP[id][0]+(id===c?'  (me)':'')+' · '+EMP[id][1])+'</option>'}).join('')}
 function stgOpen(){var c=curEmp();if(!c){note('bad','Scan your ID card first',null,'Scan the ID card, then choose your operation.');return}
   if(!$('cam').hidden){fromCam=false;stop()}home();var e=EMP[c],cg=grpOf(curSel()||''),sel=cg?cg[0]:null,myid=c.slice(-2),T=slog().filter(function(x){return (x.w===c||x.by===c)&&new Date(x.t).toDateString()===new Date().toDateString()&&(x.s==='ok'||x.s==='queued')}).length;
   var MG=GRP.filter(function(g){return grpWho(g).indexOf(myid)>=0});
@@ -515,14 +520,14 @@ function stgOpen(){var c=curEmp();if(!c){note('bad','Scan your ID card first',nu
   $('stg').innerHTML='<div class="sh"><i class="grab"></i><div class="shh"><span class="spav">'+initials(e[0])+'</span><span class="shn"><b>'+esc(e[0])+'</b><small>'+(isSup(c)?'Supervisor · ':'')+esc(e[1])+' · '+T+' scans today</small></span><button type="button" class="shx" data-k="_end">■ Stop</button></div>'
    +'<label class="shq" for="stgsel">Operation</label>'
    +'<div class="dd"><select id="stgsel">'+(first?'':'<option value="" selected disabled>Choose operation</option>')+GRP.map(op).join('')+'</select><span class="ddv" id="stgv"></span><span class="ddc">▾</span></div>'
-   +(isSup(c)?'<label class="shq" for="stgwho">Worker</label><div class="dd"><select id="stgwho">'+Object.keys(EMP).map(function(id){return '<option value="'+id+'">'+esc(EMP[id][0]+(id===c?'  (me)':'')+' · '+EMP[id][1])+'</option>'}).join('')+'</select><span class="ddc">▾</span></div>':'')
+   +(isSup(c)?'<label class="shq" for="stgwho">Worker</label><div class="dd"><select id="stgwho">'+whoOpts(c,first)+'</select><span class="ddc">▾</span></div>':'')
    +'<button type="button" class="shgo" data-k="_go">✓ Save</button></div>';
   if(first)$('stgsel').value=first;
   /* owner 05/12/2026: the ★ of the worker's own operation is red (shown over the closed drop-down) */
   function showV(){var s=$('stgsel'),o=s.options[s.selectedIndex],x=o?o.textContent:'';$('stgv').innerHTML=x.charAt(0)==='★'?'<i class="rs">★</i>'+esc(x.slice(1)):esc(x)}showV();$('stgsel').addEventListener('change',showV);
   var wh=$('stgwho');if(wh){wh.value=(sel&&curFor())||defFor(c,first||'');if(!wh.value)wh.value=c}
   /* choosing does not open the camera · Save closes the list, then the worker taps «Scan operations» */
-  $('stgsel').addEventListener('change',function(){if(!this.value)return;if(wh)wh.value=defFor(c,this.value)});
+  $('stgsel').addEventListener('change',function(){if(!this.value)return;if(wh){wh.innerHTML=whoOpts(c,this.value);wh.value=defFor(c,this.value);if(!wh.value)wh.value=c}});
   $('stg').hidden=false}
 function stgClose(){$('stg').hidden=true}
 function stgPick(key,f,stay){var c=curEmp();if(!c)return;if(!canDo(c,key)){ntfAdd('bad','Not your stage',key+' belongs to '+whoOf(key));return}setEmp(c,key,f);stgClose();setSec(key==='AWB'||key==='Shipping'?'awb':'ops');if(stay){home();return}start()}
@@ -540,6 +545,7 @@ function empOk(p){if(!p||p.st==='RC')return true;var c=curEmp(),sel=curSel(),k=s
   if(k[0]==='AWB')return true;/* owner 05/12/2026: BOLISA is chosen with its own tile · no operation needed */
   var kg=grpOf(k[0]),gn=kg?kg[0]:k[0],sg=grpOf(sel||'');
   if(!sg){beep(false);note('bad','Choose your operation first',p,'Tap your name on the home page and choose the operation.');return false}
+  var fw=forOf(p);if(fw&&ONLY[fw]&&k[0]!==ONLY[fw]){beep(false);ntfAdd('bad','Not '+EMP[fw][0]+'\'s job',p.no+' · '+nc(p.st)+' was not saved · '+EMP[fw][0]+' does PKG wrapping only.');note('bad',EMP[fw][0]+' · PKG wrapping only',p,EMP[fw][0]+' scans PKG wrapping only. Choose another worker for '+nc(p.st)+'.');return false}
   if(sg[0]!==gn){beep(false);ntfAdd('bad','Wrong operation',p.no+' · '+nc(p.st)+' is '+gn+' · '+EMP[c][0]+' chose '+sg[0]+'.');note('bad','Wrong operation',p,'This code is '+gn+' ('+nc(p.st)+') · you chose '+sg[0]+'. Change the operation first.');return false}
   return true}
 /* notifications (bell) · blocked scans, unknown cards, saves that came back */
@@ -896,7 +902,7 @@ function recList(){var R=(AD.rows||[]).slice().reverse().slice(0,300);if(!R.leng
 function asgHTML(){var m=AD.ag,ids=Object.keys(EMP),dirty=JSON.stringify(m)!==JSON.stringify(asg());
   return '<div class="asgw"><p class="meta">Default stages: each worker sees his stages first in his list. This is not a lock · any worker can still scan any stage, and the scan is saved with his name. Changes apply after Save.</p>'
    +SK.map(function(k){var on=m[k[0]]||[];return '<div class="asgr'+(on.length?'':' open')+'"><div class="asgh"><i>'+k[0]+'</i><b>'+esc(k[2])+'</b><small>'+(on.length?on.length+' default':'No default · any worker')+'</small></div><div class="asgc">'
-     +ids.map(function(c){var id=c.slice(-2);return '<button type="button" data-a="ag" data-v="'+k[0]+'|'+id+'"'+(on.indexOf(id)>=0?' class="on"':'')+'>'+esc(EMP[c][0])+'</button>'}).join('')+'</div></div>'}).join('')
+     +ids.filter(function(c){return !ONLY[c]||ONLY[c]===k[0]}).map(function(c){var id=c.slice(-2);return '<button type="button" data-a="ag" data-v="'+k[0]+'|'+id+'"'+(on.indexOf(id)>=0?' class="on"':'')+'>'+esc(EMP[c][0])+'</button>'}).join('')+'</div></div>'}).join('')
    +'<div class="asgb"><button type="button" class="btn pri" data-a="agsave"'+(dirty?'':' disabled')+'>'+(dirty?'Save':'Saved')+'</button><button type="button" class="btn sec" data-a="agdef">Defaults</button></div></div>'}
 function admView(){$('adm').innerHTML='<div class="adm"><div class="ah"><button type="button" class="ic" data-a="x" aria-label="Back">←</button><div class="at"><b>Admin</b><small id="asub"></small></div>'
   +'<button type="button" class="ic" data-a="re" aria-label="Refresh">↻</button><button type="button" class="ic" data-a="pw" aria-label="Change password">'+KEY+'</button></div>'
@@ -1105,7 +1111,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261205200306';
+var BUILD='20261205202854';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
