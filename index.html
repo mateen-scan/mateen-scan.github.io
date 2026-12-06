@@ -156,6 +156,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .ahero .ahc button{font-size:11.5px;font-weight:700;color:#fff;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16)}
 .ahero .ahr{position:relative;flex:none}.ahero .ahp{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ahero .ahp b{font-size:21px;font-weight:800}.ahero .ahp small{font-size:8.5px;opacity:.78;max-width:64px;line-height:1.2}
+/* owner 06/12/2026: cycle filter picker in the Admin hero */
+.acf{display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#fff;position:relative}.acf svg{width:15px;height:15px;flex:none}.acf i{font-style:normal;font-size:11px;pointer-events:none;margin-left:-14px}
+.acf select{-webkit-appearance:none;appearance:none;background:transparent;border:0;color:#fff;font:inherit;font-size:12.5px;font-weight:800;min-height:38px;padding:0 20px 0 0;cursor:pointer}.acf select:focus{outline:none}.acf select option{color:#111;background:#fff}
+.stgt,.stl,.chips{cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .stgt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px}.stgt::-webkit-scrollbar{display:none}
 .stgt button{flex:none;width:66px;padding:9px 0 8px;border-radius:15px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--walnut)}
 .stgt button svg{width:19px;height:19px}.stgt button b{font-size:11.5px;color:var(--ink)}.stgt button small{font-size:9.5px;color:var(--copper);font-weight:700}
@@ -950,6 +954,15 @@ function asgHTML(){var m=AD.ag,ids=Object.keys(EMP),dirty=JSON.stringify(m)!==JS
 /* owner 06/12/2026: Admin orders page = approved design «Cycle hero» (option 2) · brown cycle summary with a ring · stage icon tiles · Quick Scan beside search · ring per order */
 var AIC={cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',drill:'<path d="M4 9h10v6H4zM14 11h4l2 1-2 1h-4"/><path d="M7 15v4"/>',bal:'<path d="M12 4v16M5 8h14M5 8l-2 6h4zM19 8l-2 6h4z"/>',tape:'<circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="2"/><path d="M16 12h5"/>',star:'<path d="M12 4l2.4 5 5.6.7-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.7z"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',all:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 5l-7 7 7 7"/>',re:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'};
 function aic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(AIC[n]||'')+'</svg>'}
+AIC.flt='<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>';
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='acysel'){AD.cy=e.target.value;admFill()}});
+/* owner 06/12/2026: drag the stage strips sideways by hand · mouse on a computer (press and drag) · finger on a phone (native scroll) */
+(function(){var SEL='.stgt,.stl,.chips',el=null,x0=0,s0=0,mv=false;
+document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target.closest&&e.target.closest(SEL);if(!t||t.scrollWidth<=t.clientWidth)return;el=t;x0=e.clientX;s0=t.scrollLeft;mv=false});
+document.addEventListener('pointermove',function(e){if(!el)return;var d=e.clientX-x0;if(!mv&&Math.abs(d)<6)return;mv=true;el.scrollLeft=s0-d;el.style.cursor='grabbing';e.preventDefault()});
+function up(){if(!el)return;el.style.cursor='';var w=mv;el=null;if(w){var k=function(ev){ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',k,true)};document.addEventListener('click',k,true);setTimeout(function(){document.removeEventListener('click',k,true)},60)}}
+document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest(SEL))e.preventDefault()})})();
 function sgIc(k){return /^C/.test(k)?'cut':k==='D1'?'drill':/^B\d/.test(k)?'bal':/^S\d/.test(k)?'tape':/^(BIT|IK|LD)$/.test(k)?'star':k==='AWB'?'truck':'box'}
 function aRing(p,sz,sw,col,bg,txt){var r=(sz-sw)/2,c=2*Math.PI*r;return '<svg class="rg" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" aria-hidden="true"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+bg+'" stroke-width="'+sw+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/>'+(txt?'<text x="50%" y="50%" dominant-baseline="central" text-anchor="middle">'+p+'%</text>':'')+'</svg>'}
 function admView(){$('adm').innerHTML='<div class="adm"><div class="axh"><div class="ah"><button type="button" class="ic" data-a="x" aria-label="Back">'+aic('back')+'</button><div class="at"><b>Admin</b><small id="asub"></small></div>'
@@ -966,7 +979,7 @@ function admFill(full){var b=$('abody'),s=$('asub');if(!b||!AD.on)return;if(!AD.
   var O0=AD.cy==='all'?ORD:ORD.filter(function(o){return o.cy===AD.cy}),HO=O0.filter(function(o){return HOLD[o.no]}),O=O0.filter(function(o){return !HOLD[o.no]});
   var tD=0,tT=0,tR=0;O.forEach(function(o){var D=AD.map[o.no]||{},d=0;o.ap.forEach(function(s){if(D[s])d++});tD+=d;tT+=o.ap.length;if(d>=o.ap.length)tR++});var tP=tT?Math.round(tD/tT*100):0,hh=$('ahero');
   if(hh)hh.innerHTML='<div class="ahl"><small>'+aic('cal')+(AD.cy==='all'?'All cycles':'Active cycle')+'</small><b>'+esc(AD.cy==='all'?'ALL':AD.cy)+'</b><span>'+O.length+' orders · '+tR+' ready</span><div class="ahc">'
-    +CYS.slice().reverse().concat(['all']).filter(function(c){return c!==AD.cy}).map(function(c){return '<button type="button" data-a="cy" data-v="'+c+'">'+(c==='all'?'All':esc(c))+' · '+cc[c]+'</button>'}).join('')+'</div></div>'
+    +'<label class="acf">'+aic('flt')+'<select id="acysel" aria-label="Filter by cycle">'+CYS.slice().reverse().concat(['all']).map(function(c){return '<option value="'+esc(c)+'"'+(c===AD.cy?' selected':'')+'>'+(c==='all'?'All cycles':esc(c))+' · '+cc[c]+'</option>'}).join('')+'</select><i>▾</i></label></div></div>'
     +'<div class="ahr">'+aRing(tP,88,9,'#F1E7DC','rgba(255,255,255,.18)',false)+'<div class="ahp"><b>'+tP+'%</b><small>'+tD+' / '+tT+' tasks</small></div></div>';
   var SG=SK.map(function(k){var n=0,l=0;O.forEach(function(o){var h=sgHas(o,k);if(h){n++;if(!sgDone(o,k,AD.map[o.no]||{}))l++}});return {k:k,n:n,l:l}}).filter(function(x){return x.n});
   if(AD.sg!=='all'&&!SG.some(function(x){return x.k[0]===AD.sg}))AD.sg='all';
@@ -1169,11 +1182,12 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261206091930';
+var BUILD='20261206094500';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
   setTimeout(chk,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
+
 </script>
 </body>
 </html>
