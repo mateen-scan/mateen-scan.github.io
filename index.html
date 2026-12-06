@@ -520,7 +520,10 @@ function curSel(){var e=empRec();return e&&e.s?e.s:null}
 var SUP={'MT-EMP-04':1,'MT-EMP-02':1};
 function isSup(c){return !!SUP[c]}
 function setEmp(c,sel,f){ls('emp',c?JSON.stringify({c:c,d:today(),s:sel||null,f:(f&&f!==c&&isSup(c)&&EMP[f])?f:null,t:Date.now()}):'');empBar()}
-function forOf(p){return p&&/^W\d$/.test(p.st)?curEmp():curFor()}/* waybill boxes count for the card holder */
+/* owner 06/12/2026: BOLISA is scanned by NAME only · no operation · the supervisor picks the worker, today only */
+function awbFor(){var c=curEmp();if(!c)return null;try{var j=JSON.parse(ls('awbf')||'null');if(j&&j.d===today()&&j.c===c&&EMP[j.f]&&!ONLY[j.f])return j.f}catch(e){}return c}
+function setAwbFor(f){var c=curEmp();ls('awbf',c?JSON.stringify({c:c,d:today(),f:f||c}):'');empBar()}
+function forOf(p){return p&&/^W\d$/.test(p.st)?awbFor():curFor()}/* waybill boxes count for the worker picked for BOLISA */
 /* owner 05/12/2026: the ID card is the punch clock · the first card scan of the day is the start time (hour:minute), End is the leave time */
 function attL(){try{return JSON.parse(ls('att')||'{}')}catch(e){return {}}}
 function punch(c,kind){if(!c)return;var A=attL(),d=today(),r=(A[d]=A[d]||{})[c]=A[d][c]||{},now=Date.now();if(kind==='in'){if(r.i)return;r.i=now}else r.o=now;ls('att',JSON.stringify(A));sendAtt(c,kind,now)}
@@ -540,7 +543,7 @@ function canDo(c,key){return true}
 function whoOf(key){return (asg()[key]||[]).map(function(id){var e=EMP['MT-EMP-'+id];return e?e[0]:id}).join(' / ')}
 function left(k){var D=(DONE&&DONE.d)||{},n=0;ORD.forEach(function(o){var need=k[1].filter(function(st){return o.ap.indexOf(st)>=0});if(!need.length)return;if(need.some(function(st){return !(D[o.no]&&D[o.no][st])}))n++});return n}
 /* owner 05/12/2026: the ID card is a square widget · dark top, coloured bottom */
-function empBar(){var b=$('empb');if(!b)return;var c=curEmp(),sel=curSel(),ship=MODE==='awb',fo=ship?c:curFor(),sg=grpOf(sel||'');b.className='sq empb'+(c?' on':'')+(c&&ship?' ship':'');/* owner 05/12/2026: with Scan BOLISA selected the card shows Shipping */
+function empBar(){var b=$('empb');if(!b)return;var c=curEmp(),sel=curSel(),ship=MODE==='awb',fo=ship?awbFor():curFor(),sg=grpOf(sel||'');b.className='sq empb'+(c?' on':'')+(c&&ship?' ship':'');/* owner 05/12/2026: with Scan BOLISA selected the card shows Shipping */
   if(c){b.innerHTML='<span class="sqt"><span class="av">'+initials(EMP[c][0])+'</span><b>'+esc(EMP[c][0])+'</b><small>'+(inAt(c)?'Start '+inAt(c):'')+(fo&&fo!==c?(inAt(c)?' · ':'')+'for '+esc(EMP[fo][0]):'')+'</small></span>'
     +'<span class="sqb"><span class="op">'+(ship?'Shipping':sg?esc(sg[0]):'Choose operation')+'</span></span><span class="ex">■ Stop</span>'}
   else b.innerHTML='<span class="sqt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="2.3"/><path d="M14 10h4M14 14h3"/></svg><b>Scan<br>Start</b></span><span class="sqb"><span class="op">Supervisor ID card</span><span class="pl">ID</span></span>';
@@ -555,7 +558,13 @@ var GRP=[['Cutting',['C1','C2','C3']],['Drilling',['D1']],['Balancing',['B1','B2
 function grpOf(key){for(var i=0;i<GRP.length;i++)if(GRP[i][1].indexOf(key)>=0||GRP[i][0]===key)return GRP[i];return null}
 function grpWho(g){var s={},L=[];g[1].forEach(function(x){(asg()[x]||[]).forEach(function(id){if(!s[id]){s[id]=1;L.push(id)}})});return L}
 function whoOpts(c,key){return Object.keys(EMP).filter(function(id){return !ONLY[id]||(key&&okFor(id,key))}).map(function(id){return '<option value="'+id+'">'+esc(EMP[id][0]+(id===c?'  (me)':'')+' · '+EMP[id][1])+'</option>'}).join('')}
+function awbOpen(){var c=curEmp();if(!c)return;if(!$('cam').hidden){fromCam=false;stop()}home();var e=EMP[c],cur=awbFor();
+  $('stg').innerHTML='<div class="sh"><i class="grab"></i><div class="shh"><span class="spav">'+initials(e[0])+'</span><span class="shn"><b>'+esc(e[0])+'</b><small>Scan BOLISA · by name only</small></span><button type="button" class="shx" data-k="_end">■ Stop</button></div>'
+   +'<label class="shq" for="awbwho">Worker</label><div class="dd"><select id="awbwho">'+Object.keys(EMP).filter(function(id){return !ONLY[id]}).map(function(id){return '<option value="'+id+'">'+esc(EMP[id][0]+(id===c?'  (me)':'')+' · '+EMP[id][1])+'</option>'}).join('')+'</select><span class="ddc">▾</span></div>'
+   +'<button type="button" class="shgo" data-k="_awb">✓ Save</button></div>';
+  $('awbwho').value=cur||c;$('stg').hidden=false}
 function stgOpen(){var c=curEmp();if(!c){note('bad','Scan your ID card first',null,'Scan the ID card, then choose your operation.');return}
+  if(MODE==='awb'){awbOpen();return}
   if(!$('cam').hidden){fromCam=false;stop()}home();var e=EMP[c],cg=grpOf(curSel()||''),sel=cg?cg[0]:null,myid=c.slice(-2),T=slog().filter(function(x){return (x.w===c||x.by===c)&&new Date(x.t).toDateString()===new Date().toDateString()&&(x.s==='ok'||x.s==='queued')}).length;
   var MG=GRP.filter(function(g){return grpWho(g).indexOf(myid)>=0});
   function op(g){var mine=MG.indexOf(g)>=0,w=grpWho(g).map(function(id){var x=EMP['MT-EMP-'+id];return x?x[0]:id}).join(' / ');
@@ -1049,7 +1058,7 @@ function pickNudge(){beep(false);['scan','awb'].forEach(function(id){var b=$(id)
 $('nrec').addEventListener('click',function(){var l=$('logc');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})});
 $('nhome').addEventListener('click',function(){var h=$('home');if(h)h.scrollTop=0});
 $('bell').addEventListener('click',ntfOpen);
-$('stg').addEventListener('click',function(ev){if(ev.target===$('stg')){stgClose();return}var t=ev.target.closest&&ev.target.closest('[data-k]');if(!t)return;var k=t.getAttribute('data-k');if(k==='_back'){stgClose();return}if(k==='_go'){var s=$('stgsel'),w=$('stgwho');if(s&&s.value)stgPick(s.value,w?w.value:null,true);return}if(k==='_end'){punch(curEmp(),'out');setEmp(null);if(typeof setMode==='function')setMode('');stgClose();return}stgPick(k)});
+$('stg').addEventListener('click',function(ev){if(ev.target===$('stg')){stgClose();return}var t=ev.target.closest&&ev.target.closest('[data-k]');if(!t)return;var k=t.getAttribute('data-k');if(k==='_back'){stgClose();return}if(k==='_awb'){var aw=$('awbwho');setAwbFor(aw?aw.value:null);stgClose();return}if(k==='_go'){var s=$('stgsel'),w=$('stgwho');if(s&&s.value)stgPick(s.value,w?w.value:null,true);return}if(k==='_end'){punch(curEmp(),'out');ls('awbf','');setEmp(null);if(typeof setMode==='function')setMode('');stgClose();return}stgPick(k)});
 $('ntf').addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-n]');if(!t)return;if(t.getAttribute('data-n')==='clr'){ls('ntf','[]');ntfOpen();return}$('ntf').hidden=true});
 (function(){var d=new Date(),D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],e=$('tday');if(e)e.innerHTML=D[d.getDay()]+'<br>'+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()})();
 
@@ -1182,7 +1191,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261206124500';
+var BUILD='20261206132024';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
