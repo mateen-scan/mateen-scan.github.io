@@ -682,6 +682,11 @@ function showDone(p,msg,h,k){shown=p.code;scr(k||'ok',h||'Task done',p,msg,{prog
 /* one scan in «Scan BOLISA»: only an Aramex waybill number of a running cycle is accepted.
    One waybill covers all the order's boxes, so every scan marks the next box (W1, W2 …) until all are scanned (owner 29/11/2026). */
 function handleAwb(raw){var t=String(raw||'').trim().replace(/\s+/g,'');
+  /* owner 06/12/2026: the box sticker of a waybill (ORDER.W1, ORDER.W2 …) is scanned HERE, in Scan BOLISA · ORDER.AWB marks the next box */
+  var pw=parse(t);if(pw&&/^W\d$/.test(pw.st)){handle(pw.code,'awb');return}
+  if(pw&&pw.st==='AWB'){var ap=AP[pw.no];if(!ap){beep(false);note('bad','Order not found',null,pw.no+' is not in the running cycles.');return}
+    var nb=ap.filter(function(s){return /^W\d$/.test(s)}).length,L0=slog(),d0=(DONE&&DONE.d&&DONE.d[pw.no])||{},j;for(j=1;j<=nb;j++){if(!d0['W'+j]&&active(L0,pw.no+'.W'+j)<0)break}
+    if(!nb||j>nb){beep(false);note('warn','All boxes scanned',parse(pw.no+'.W'+(nb||1)),'All boxes of '+pw.no+' are scanned.');return}handle(pw.no+'.W'+j,'awb');return}
   if(!/^\d{10,12}$/.test(t)){beep(false);wrongSec('Scan BOLISA',parse(t)?'This is a stage code · scan it from Scan Operations.':isWood(t.toUpperCase())?'This is a wood board code · scan it from Wood check.':'This is not an Aramex waybill barcode.');return}
   var a=AWB[t];if(!a){beep(false);note('bad','BOLISA not found',null,'Waybill '+t+' is not in the running cycles.');return}
   var no=a[0],n=a[1],L=slog(),d=(DONE&&DONE.d&&DONE.d[no])||{},k;
@@ -1191,7 +1196,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261206132024';
+var BUILD='20261206132825';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
