@@ -457,7 +457,7 @@ function parse(t){t=String(t||'').trim().toUpperCase().replace(/\s+/g,'');var m=
    Defaults: cutting IMRAN · drilling MUHEEM · balancing DIYAA · edge banding SUHAIL · the rest are OPEN (any worker) until assigned in Admin → Assign */
 var EMP={'MT-EMP-01':['IMRAN','Cutting supervisor'],'MT-EMP-02':['MUHEEM','Drilling'],'MT-EMP-03':['DIYAA','Balancing'],'MT-EMP-04':['SUHAIL','Shoreet'],'MT-EMP-05':['ABU AL-BASHAR','Production team'],
   'MT-EMP-06':['FAHIM','Production team'],'MT-EMP-07':['ARMAN','Production team'],'MT-EMP-08':['MIZAN','Production team'],'MT-EMP-09':['MUBTASIM','Production team'],
-  'MT-EMP-10':['RAMI','PKG wrapping']};
+  'MT-EMP-10':['RAMI','PKG wrapping'],'MT-EMP-11':['NAWAZ','Factory supervisor · Admin']};
 /* owner 05/12/2026: RAMI is for PKG wrapping only (code K3) · he shows only under Packing and his name saves nothing else */
 var ONLY={'MT-EMP-10':'PKG'};
 function okFor(id,key){var o=ONLY[id];if(!o)return true;if(key===o)return true;var g=grpOf(key);return !!(g&&g[0]===key&&g[1].indexOf(o)>=0)}
