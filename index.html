@@ -519,7 +519,7 @@ function empRec(){try{var e=JSON.parse(ls('emp')||'null');if(e&&e.d===today()&&E
 function curEmp(){var e=empRec();return e?e.c:null}
 function curSel(){var e=empRec();return e&&e.s?e.s:null}
 /* owner 05/12/2026: supervisors (SUHAIL, MUHEEM) may scan for another worker · they pick the stage AND the worker in charge; the scan is saved under that worker, «by» the supervisor */
-var SUP={'MT-EMP-04':1,'MT-EMP-02':1};
+var SUP={'MT-EMP-04':1,'MT-EMP-02':1,'MT-EMP-11':1};/* owner 07/12/2026: NAWAZ (supervisor · admin) signs in with his card too */
 function isSup(c){return !!SUP[c]}
 function setEmp(c,sel,f){ls('emp',c?JSON.stringify({c:c,d:today(),s:sel||null,f:(f&&f!==c&&isSup(c)&&EMP[f])?f:null,t:Date.now()}):'');empBar()}
 /* owner 06/12/2026: BOLISA is scanned by NAME only · no operation · the supervisor picks the worker, today only */
@@ -590,7 +590,7 @@ function handleEmp(raw){var c=String(raw||'').trim().toUpperCase().replace(/\s+/
   if(!EMP[c]){beep(false);ntfAdd('bad','Unknown card',c+' is not registered in the app.');note('bad','Unknown card',null,c+' is not registered in the app.');return}
   /* owner 05/12/2026: only two phones (SUHAIL, MUHEEM) · their card logs in · every other worker's card is only the punch clock (first scan In, later scan Out) and never logs the supervisor out */
   /* owner 05/12/2026: only SUHAIL and MUHEEM sign in (Scan Start / Stop) · other workers' cards are not used */
-  if(!isSup(c)){beep(false);note('bad','Supervisor card only',null,EMP[c][0]+' · only SUHAIL and MUHEEM scan their card on this phone.');return}
+  if(!isSup(c)){beep(false);note('bad','Supervisor card only',null,EMP[c][0]+' · only SUHAIL, MUHEEM and NAWAZ scan their card on this phone.');return}
   beep(true);punch(c,'in');var same=c===curEmp();setEmp(c,same?curSel():null);if(!same&&typeof setMode==='function')setMode('');stop();home()}/* owner 05/12/2026: after the card nothing is chosen · the worker taps a tile himself, then the round button */
 /* the lock: true = may save */
 function empOk(p){if(!p||p.st==='RC')return true;var c=curEmp(),sel=curSel(),k=skOf(p.st);
@@ -1203,7 +1203,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261206201047';
+var BUILD='20261207091500';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
