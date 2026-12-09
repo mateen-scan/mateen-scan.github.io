@@ -865,8 +865,7 @@ function paint(){var c=$('ov'),v=$('v'),m=vmap(v),r=Math.min(2,window.devicePixe
     [[X0,Y0,1,1],[X0+q,Y0,-1,1],[X0,Y0+q,1,-1],[X0+q,Y0+q,-1,-1]].forEach(function(k){x.moveTo(k[0]+k[2]*L,k[1]);x.lineTo(k[0],k[1]);x.lineTo(k[0],k[1]+k[3]*L)});
     x.lineWidth=9;x.strokeStyle='rgba(0,0,0,.6)';x.stroke();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();
     $('cam').setAttribute('data-n',0);setTip();return}
-  A.forEach(function(a){x.beginPath();a.p.forEach(function(q,i){var X=q[0]*m.s+m.ox,Y=q[1]*m.s+m.oy;if(i)x.lineTo(X,Y);else x.moveTo(X,Y)});x.closePath();
-    x.fillStyle='rgba(255,255,255,.18)';x.fill();x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.45)';x.stroke();x.lineWidth=3;x.strokeStyle='#fff';x.stroke()});
+  /* owner 10/12/2026: no white box drawn around the codes · the code is read at once */
   $('cam').setAttribute('data-n',A.length);setTip()}
 /* the aim square on the screen (px) and the same square in the video's pixels */
 function aimPx(m){return Math.round(Math.min(m.cw,m.ch)*.62)}
@@ -911,7 +910,7 @@ function start(){home();if(stream)stop();busy=false;fromCam=true;if(SEC!=='awb'&
     timer=setInterval(function(){if(busy||!stream||!v.videoWidth||fly)return;fly=true;n++;var job;
       try{if(SEC==='wood'){var g=aimFrame(v);job=BD&&(!hasSoft()||n%3)?bdList(BD,g.c,g):softList(g)}else job=BD&&(!hasSoft()||n%3)?bdList(BD,v,null):softList(frame(v,0,0,v.videoWidth,v.videoHeight,Math.min(1,(zw()&&!zwBad?1920:1280)/Math.max(v.videoWidth,v.videoHeight))))}catch(e){fly=false;return}
       job.then(function(L){fly=false;if(my!==sid||!stream||busy)return;var now=Date.now();L.forEach(function(a){if(a.p)seen[a.t]={p:a.p,at:now}});paint();
-        var t=auto(L,v,now);if(t){lastHit={t:t,at:now};hit(t)}},function(){fly=false})},120)
+        var t=auto(L,v,now);if(t){lastHit={t:t,at:now};hit(t)}},function(){fly=false})},80)
   }).catch(function(e){if((e&&e.name==='Cancelled')||my!==sid)return;liveFail=true;stop();askPhoto(e)})}
 function askPhoto(e){var n=(e&&e.name)||'';
   scr('bad','Camera blocked',null,(n==='NotAllowedError'?'The camera is not allowed for this page. Allow it in the browser settings, or':n==='NotHttps'?'Live scanning works only from the scanner link in Chrome or Safari. For now,':'The live camera does not work here. Please')+' take a photo of the QR.'+(n?' ('+n+')':''),
@@ -1246,7 +1245,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261209234542';
+var BUILD='20261210001256';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
