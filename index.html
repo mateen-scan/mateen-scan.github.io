@@ -656,7 +656,7 @@ function askUndo(code){doUndo(code,true)}   /* undo from the records: at once, t
 var DONE=null;try{DONE=JSON.parse(ls('done')||'null')}catch(e){}
 function pull(){if(testMode()||gas()||Date.now()-pulled<9000)return;pulled=Date.now();var at=Date.now();
   fetch(API+'?rows=1').then(function(r){return r.json()}).then(function(j){if(!j||!j.ok||!j.rows)return;var D={},RR=RF(j.rows);
-    RR.forEach(function(r){if(r.status==='done')(D[r.order]=D[r.order]||{})[r.stage]=1;else if(r.status==='undone'&&D[r.order])delete D[r.order][r.stage]});ROWS=RR;DONE={at:at,d:D};if(!$('prg').hidden)progPaint();fetch(API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att}).catch(function(){});ls('done',JSON.stringify(DONE));heal(j.rows)}).catch(function(){pulled=0})}
+    RR.forEach(function(r){if(r.status==='done')(D[r.order]=D[r.order]||{})[r.stage]=1;else if(r.status==='undone'&&D[r.order])delete D[r.order][r.stage]});ROWS=RR;DONE={at:at,d:D};cycPaint();if(!$('prg').hidden)progPaint();fetch(API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att}).catch(function(){});ls('done',JSON.stringify(DONE));heal(j.rows)}).catch(function(){pulled=0})}
 function prog(p){var ap=AP[p.no];if(!ap||!DONE||!DONE.d)return null;var D={},k,L=slog(),i,x,q,d=0,nx=null;for(k in (DONE.d[p.no]||{}))D[k]=1;
   for(i=L.length-1;i>=0;i--){x=L[i];q=parse(x.c);if(!q||q.no!==p.no||(x.m||'test')!=='live')continue;
     if(x.s==='queued')D[q.st]=1;else if(x.s==='undoq')delete D[q.st];else if(x.t>DONE.at){if(x.s==='ok')D[q.st]=1;else delete D[q.st]}}
@@ -1015,7 +1015,7 @@ function asgHTML(){var m=AD.ag,ids=Object.keys(EMP),dirty=JSON.stringify(m)!==JS
 var AIC={cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',drill:'<path d="M4 9h10v6H4zM14 11h4l2 1-2 1h-4"/><path d="M7 15v4"/>',bal:'<path d="M12 4v16M5 8h14M5 8l-2 6h4zM19 8l-2 6h4z"/>',tape:'<circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="2"/><path d="M16 12h5"/>',star:'<path d="M12 4l2.4 5 5.6.7-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.7z"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',all:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 5l-7 7 7 7"/>',re:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'};
 function aic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(AIC[n]||'')+'</svg>'}
 AIC.flt='<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>';
-document.addEventListener('change',function(e){if(e.target&&e.target.id==='acysel'){AD.cy=e.target.value;admFill()}});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='acysel'){AD.cyPick=1;AD.cy=e.target.value;admFill()}});
 /* owner 06/12/2026: drag the stage strips sideways by hand · mouse on a computer (press and drag) · finger on a phone (native scroll) */
 (function(){var SEL='.stgt,.stl,.chips',el=null,x0=0,s0=0,mv=false;
 document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;var t=e.target.closest&&e.target.closest(SEL);if(!t||t.scrollWidth<=t.clientWidth)return;el=t;x0=e.clientX;s0=t.scrollLeft;mv=false});
@@ -1029,17 +1029,22 @@ function admView(){$('adm').innerHTML='<div class="adm"><div class="axh"><div cl
   +'<button type="button" class="ic" data-a="days" aria-label="Days">'+aic('cal')+'</button><button type="button" class="ic" data-a="re" aria-label="Refresh">'+aic('re')+'</button><button type="button" class="ic" data-a="pw" aria-label="Change password">'+KEY+'</button></div><div class="ahero" id="ahero"></div></div>'
   +'<div class="tabs"><button type="button" data-a="tab" data-v="orders"'+(AD.tab==='orders'?' class="on"':'')+'>Orders</button><button type="button" data-a="tab" data-v="rec"'+(AD.tab==='rec'?' class="on"':'')+'>Records</button><button type="button" data-a="tab" data-v="asg"'+(AD.tab==='asg'?' class="on"':'')+'>Assign</button></div><div id="abody"></div></div><div class="toast" id="toast" hidden></div>';
   admFill(true)}
-function admFill(full){var b=$('abody'),s=$('asub');if(!b||!AD.on)return;if(!AD.cy){var c0=[];ORD.forEach(function(o){if(c0.indexOf(o.cy)<0)c0.push(o.cy)});c0.sort();AD.cy=c0[c0.length-1]}
+/* owner 10/12/2026: a finished cycle becomes ARCHIVE · it leaves the home header and the Admin opens on the newest open cycle; cycles sort by date (DEC.01 after NOV.10) */
+function cyKey(c){var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],m=M.indexOf(String(c).slice(0,3)),n=parseInt(String(c).slice(4),10)||0,late=ORD.some(function(o){return M.indexOf(String(o.cy).slice(0,3))>=8});if(late&&m<6)m+=12;return m*100+n}
+function cyList(){var C=[];ORD.forEach(function(o){if(C.indexOf(o.cy)<0)C.push(o.cy)});return C.sort(function(a,b){return cyKey(a)-cyKey(b)})}
+function cyFull(c,map){if(!map)return false;var O=ORD.filter(function(o){return o.cy===c&&!HOLD[o.no]});return O.length>0&&O.every(function(o){var D=map[o.no]||{};return o.ap.every(function(s){return D[s]})})}
+function cycPaint(){var e=$('cyc');if(!e||!e.firstChild)return;var m=DONE&&DONE.d,A=cyList().filter(function(c){return !(m&&cyFull(c,m))});e.firstChild.nodeValue=A.length?A.join(' · '):'All cycles done'}
+function admFill(full){var b=$('abody'),s=$('asub');if(!b||!AD.on)return;if(!AD.cyPick){var CL=cyList(),ac=CL.filter(function(c){return !(AD.at&&cyFull(c,AD.map))});AD.cy=ac.length?ac[ac.length-1]:CL[CL.length-1]}
   if(s)s.textContent=(AD.cy&&AD.cy!=='all'?'Cycle '+AD.cy+' · '+ORD.filter(function(o){return o.cy===AD.cy}).length:'All cycles · '+ORD.length)+' orders'+(AD.at?' · updated '+hhmm(AD.at):AD.loading?' · loading…':'');
   if(AD.tab==='asg'){if(!AD.ag)AD.ag=asg();b.innerHTML=asgHTML();return}
   if(AD.tab!=='orders'){b.innerHTML='<div class="alist" id="alist">'+recList()+'</div>';return}
   if(full||!$('aq'))b.innerHTML='<div class="stgt" id="astg"></div><div class="arow"><label class="asr">'+aic('srch')+'<input id="aq" type="search" inputmode="numeric" autocomplete="off" placeholder="Search order" aria-label="Search order number" value="'+esc(AD.q)+'"></label><button type="button" class="aqs" id="aqs" data-a="qm">'+aic('bolt')+'Quick Scan</button></div><div class="stl" id="achips"></div><div class="qbar" id="abk"></div><div class="alist" id="alist"></div>';
-  var CYS=[];ORD.forEach(function(o){if(CYS.indexOf(o.cy)<0)CYS.push(o.cy)});CYS.sort();if(!AD.cy||(AD.cy!=='all'&&CYS.indexOf(AD.cy)<0))AD.cy=CYS[CYS.length-1]||'all';
+  var CYS=cyList(),FULL={};CYS.forEach(function(c){FULL[c]=!!(AD.at&&cyFull(c,AD.map))});if(!AD.cy||(AD.cy!=='all'&&CYS.indexOf(AD.cy)<0))AD.cy=CYS[CYS.length-1]||'all';
   var cc={all:0};CYS.forEach(function(c){cc[c]=0});ORD.forEach(function(o){if(!HOLD[o.no]){cc[o.cy]++;cc.all++}});
   var O0=AD.cy==='all'?ORD:ORD.filter(function(o){return o.cy===AD.cy}),HO=O0.filter(function(o){return HOLD[o.no]}),O=O0.filter(function(o){return !HOLD[o.no]});
   var tD=0,tT=0,tR=0;O.forEach(function(o){var D=AD.map[o.no]||{},d=0;o.ap.forEach(function(s){if(D[s])d++});tD+=d;tT+=o.ap.length;if(d>=o.ap.length)tR++});var tP=tT?Math.round(tD/tT*100):0,hh=$('ahero');
-  if(hh)hh.innerHTML='<div class="ahl"><small>'+aic('cal')+(AD.cy==='all'?'All cycles':'Active cycle')+'</small><b>'+esc(AD.cy==='all'?'ALL':AD.cy)+'</b><span>'+O.length+' orders · '+tR+' ready</span><div class="ahc">'
-    +'<label class="acf">'+aic('flt')+'<select id="acysel" aria-label="Filter by cycle">'+CYS.slice().reverse().concat(['all']).map(function(c){return '<option value="'+esc(c)+'"'+(c===AD.cy?' selected':'')+'>'+(c==='all'?'All cycles':esc(c))+' · '+cc[c]+'</option>'}).join('')+'</select><i>▾</i></label></div></div>'
+  if(hh)hh.innerHTML='<div class="ahl"><small>'+aic('cal')+(AD.cy==='all'?'All cycles':FULL[AD.cy]?'✓ Archive · cycle complete':'Active cycle')+'</small><b>'+esc(AD.cy==='all'?'ALL':AD.cy)+'</b><span>'+O.length+' orders · '+tR+' ready</span><div class="ahc">'
+    +'<label class="acf">'+aic('flt')+'<select id="acysel" aria-label="Filter by cycle">'+(function(){function op(c){return '<option value="'+esc(c)+'"'+(c===AD.cy?' selected':'')+'>'+(c==='all'?'All cycles':esc(c))+(FULL[c]?' ✓':'')+' · '+cc[c]+'</option>'}var R=CYS.slice().reverse(),A=R.filter(function(c){return !FULL[c]}),Z=R.filter(function(c){return FULL[c]});return A.map(op).join('')+(Z.length?'<optgroup label="Archive · complete">'+Z.map(op).join('')+'</optgroup>':'')+op('all')})()+'</select><i>▾</i></label></div></div>'
     +'<div class="ahr">'+aRing(tP,88,9,'#F1E7DC','rgba(255,255,255,.18)',false)+'<div class="ahp"><b>'+tP+'%</b><small>'+tD+' / '+tT+' tasks</small></div></div>';
   var SG=SK.map(function(k){var n=0,l=0;O.forEach(function(o){var h=sgHas(o,k);if(h){n++;if(!sgDone(o,k,AD.map[o.no]||{}))l++}});return {k:k,n:n,l:l}}).filter(function(x){return x.n});
   if(AD.sg!=='all'&&!SG.some(function(x){return x.k[0]===AD.sg}))AD.sg='all';
@@ -1073,7 +1078,7 @@ $('adm').addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   if(a==='pw'){pwView('');return}
   if(a==='bk'){admView();return}
   if(a==='tab'){AD.tab=v;AD.ag=null;admView();return}
-  if(a==='cy'){AD.cy=v;admFill();return}
+  if(a==='cy'){AD.cyPick=1;AD.cy=v;admFill();return}
   if(a==='sg'){AD.sg=v;AD.sf='todo';AD.open=null;admFill();return}
   if(a==='sf'){AD.sf=v;admFill();return}
   if(a==='qm'){AD.bk=true;AD.sel={};AD.open=null;admFill();return}
@@ -1128,7 +1133,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){hidA
   else if(AD.on&&hidAt&&Date.now()-hidAt>120000)admClose()});   /* the owner page locks itself after 2 minutes in the background */
 empBar();bellUp();count(0);setQueue(queue());obHeal();flush();pulled=0;pull();setInterval(function(){if(!document.hidden){pulled=0;pull();flush()}},10000);document.addEventListener('visibilitychange',function(){if(!document.hidden){pulled=0;pull()}});
 if(testMode())$('mode').hidden=false;
-showLast();setTip();pull();
+showLast();setTip();cycPaint();pull();
 /* load the reader early so the first scan is fast */
 try{if(window.ZXingWASM)ZXingWASM.prepareZXingModule({fireImmediately:true}).catch(function(){})}catch(e){}
 /* a task link opened from the normal camera: ?c=301287151.P1 */
@@ -1248,7 +1253,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210004921';
+var BUILD='20261210005110';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
