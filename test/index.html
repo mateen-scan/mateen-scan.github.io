@@ -439,7 +439,10 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
 .qrun{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.qrun b{display:block;margin-bottom:8px;font-size:13.5px}.qrun .bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.qrun .bar i{display:block;height:100%;background:var(--olive,#75734B)}
 .ord.bk{position:relative}.ord.bk .oh{padding-left:52px}.qsel{position:absolute;left:12px;top:14px;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;z-index:1}.qsel.on{background:var(--olive,#75734B);border-color:var(--olive,#75734B)}.qsel.nil{border-color:transparent;color:var(--ok);background:transparent}
 </style>
-</head>
+<style>.csn{margin-inline-start:auto;background:#2F8F5B;color:#fff;border-radius:12px;padding:6px 12px;font:800 16px system-ui}
+.hwr{margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:#EFE8E0;color:#5A4636;font:12.5px system-ui;display:flex;flex-direction:column;gap:2px}.hwr b{font-size:13px;color:#2B1D14}
+.hwt{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:70;border-radius:16px;padding:14px 16px;color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);font:14px system-ui;display:flex;flex-direction:column;gap:3px}
+.hwt[hidden]{display:none}.hwt b{font-size:17px}.hwt.ok{background:#2F8F5B}.hwt.warn{background:#C98A12}.hwt.bad{background:#B03A2E}</style></head>
 <body>
 <div class="app" id="app">
 <div class="view home" id="home">
@@ -454,7 +457,7 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
   </div>
   <button id="inst" type="button" hidden style="display:none!important"><svg class="dli" viewBox="0.6 0.2 22.8 27.6" aria-hidden="true"><g fill="#fff" stroke="#1B1B1B" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><path d="M9.5 15V2.6A1.6 1.6 0 0 1 11.1 1h1.8a1.6 1.6 0 0 1 1.6 1.6V15H22L12 27 2 15z"/></g></svg>Download MATEEN SCAN App</button>
   <div id="ios" hidden>📲 To install: tap Share <b>⎋</b>, then <b>Add to Home Screen</b></div>
-  <div id="mode" hidden>TEST MODE · saved on this phone only</div>
+  <div id="mode" hidden>TEST MODE · saved on this phone only</div><div id="hwr" class="hwr"><b>⌨ Scanner ready</b><span>A handheld / Bluetooth scanner works here: log in with the ID card, choose the operation, then just scan · no buttons</span></div>
   <div id="queue"></div>
   <div class="logc" id="logc"></div>
 </div>
@@ -466,7 +469,7 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
 <section id="prg" class="full" hidden></section>
 <section id="psd" class="full" hidden></section>
 <section id="cam" class="full" hidden><video id="v" playsinline muted></video><canvas id="ov"></canvas>
-  <div class="camh"><button id="close" type="button" aria-label="Back">←</button><span><span id="camsec">OPERATIONS</span><span id="camemp"></span></span></div>
+  <div class="camh"><button id="close" type="button" aria-label="Back">←</button><span><span id="camsec">OPERATIONS</span><span id="camemp"></span></span><b id="csn" class="csn">✓ 0</b></div>
   <div class="camb"><div class="tip" id="tip"></div><div class="lastc" id="lastc2"></div></div>
 </section>
 <section id="adm" class="full" hidden></section>
@@ -664,7 +667,7 @@ function prog(p){var ap=AP[p.no];if(!ap||!DONE||!DONE.d)return null;var D={},k,L
     if(x.s==='queued')D[q.st]=1;else if(x.s==='undoq')delete D[q.st];else if(x.t>DONE.at){if(x.s==='ok')D[q.st]=1;else delete D[q.st]}}
   ap.forEach(function(s){if(D[s])d++;else if(!nx)nx=s});return {d:d,n:ap.length,nx:nx}}
 /* one full screen for every result: icon · title · the order card · message · buttons */
-function scr(k,h,p,msg,o){if(camLive()){flash(k,h,p,msg);return}o=o||{};var r=$('res'),b=el('div','resb'),ic=el('span',k==='ok'?'chk b':'big '+k),t=el('h2'),acts=el('div','acts');
+function scr(k,h,p,msg,o){if(camLive()){flash(k,h,p,msg);return}if(HW.on){hwT(k,h,p,msg);return}o=o||{};var r=$('res'),b=el('div','resb'),ic=el('span',k==='ok'?'chk b':'big '+k),t=el('h2'),acts=el('div','acts');
   clearTimeout(back);clearTimeout(cd);r.className='full '+k;r.textContent='';
   ic.textContent=o.ic||(k==='ok'?'✓':k==='warn'?'!':k==='wait'?'…':'✕');t.textContent=h;b.appendChild(ic);b.appendChild(t);
   if(p){var c=el('div','rc'),n=el('div','no'),e=el('div','en'),a=el('div','arn ar'),g=o.prog?prog(p):null;
@@ -816,11 +819,11 @@ function tagRoute(t){var p=parse(t);if(!p||p.st!=='P2'||!hasPB(p.no)||SEC==='awb
   var done=0,tm=setTimeout(function(){if(done)return;done=1;tagAsk(p,go)},2500);
   TSW.recognize(crop).then(function(r){if(done)return;done=1;clearTimeout(tm);var w=tagWord(r&&r.data&&r.data.text);if(w)go(w);else tagAsk(p,go)},function(){if(done)return;done=1;clearTimeout(tm);tagAsk(p,go)})}
 function hit(t){if(busy)return;busy=true;fromCam=true;
-  var p0=parse(t);if(p0&&p0.st==='P2'&&hasPB(p0.no)&&SEC!=='awb'&&SEC!=='wood'){if(stream){clearTimeout(idleT);var my0=sid;idleT=setTimeout(function(){if(my0===sid){fromCam=false;stop()}},90000)}tagRoute(t);return}
-  if(stream){clearTimeout(idleT);var my=sid;idleT=setTimeout(function(){if(my===sid){fromCam=false;stop()}},90000);route(t);return}
+  var p0=parse(t);if(p0&&p0.st==='P2'&&hasPB(p0.no)&&SEC!=='awb'&&SEC!=='wood'){if(stream){clearTimeout(idleT);var my0=sid;idleT=setTimeout(function(){if(my0===sid){fromCam=false;stop()}},300000)}tagRoute(t);return}
+  if(stream){clearTimeout(idleT);var my=sid;idleT=setTimeout(function(){if(my===sid){fromCam=false;stop()}},300000);route(t);return}
   stop();route(t)}
 function camLive(){return !!stream&&!$('cam').hidden}
-function flash(k,h,p,msg){if(k==='wait')return;var f=$('flash');if(!f){f=el('div','flash');f.id='flash';$('cam').appendChild(f)}
+function flash(k,h,p,msg){if(k==='wait')return;if(k==='ok'){CS.n++;csPaint()}var f=$('flash');if(!f){f=el('div','flash');f.id='flash';$('cam').appendChild(f)}
   f.className='flash '+(k==='ok'?'ok':k==='warn'?'warn':'bad');f.textContent='';
   var a=el('b'),b=el('span');a.textContent=(k==='ok'?'✓ ':k==='warn'?'! ':'✕ ')+(p?(p.st==='RC'?noOf(p):p.no+' · '+nc(p.st)):h);b.textContent=p?(k==='ok'?(en(p.st)||h):h+(msg?' · '+msg:'')):(msg||'');
   f.appendChild(a);if(b.textContent)f.appendChild(b);f.hidden=false;
@@ -902,8 +905,8 @@ function pick(x,y){var v=$('v');if(busy||picking||!stream||!v.videoWidth)return;
 function canLive(){return !liveFail&&!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}
 function start(){home();if(stream)stop();busy=false;fromCam=true;if(SEC!=='awb'&&SEC!=='wood'&&ORD.some(function(o){return o.ap.indexOf('PB')>=0}))tsLoad();
   if(!canLive()){if(liveFail){photo();return}askPhoto({name:window.isSecureContext?'NoCamera':'NotHttps'});return}
-  var my=++sid,v=$('v'),req;seen={};tipMsg=null;$('cam').hidden=false;paint();showLast();
-  clearTimeout(idleT);idleT=setTimeout(function(){if(my===sid){fromCam=false;stop()}},90000);   /* nothing scanned for 90 s: close the camera */
+  CS.n=0;csPaint();var my=++sid,v=$('v'),req;seen={};tipMsg=null;$('cam').hidden=false;paint();showLast();
+  clearTimeout(idleT);idleT=setTimeout(function(){if(my===sid){fromCam=false;stop()}},300000);   /* nothing scanned for 90 s: close the camera */
   try{req=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}catch(e){liveFail=true;stop();askPhoto(e);return}
   req.then(function(s){if(my!==sid){s.getTracks().forEach(function(t){t.stop()});throw {name:'Cancelled'}}
     stream=s;v.srcObject=s;
@@ -1221,7 +1224,25 @@ $('prg').addEventListener('click',function(ev){var c=ev.target.closest&&ev.targe
 $('psd').addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('[data-q]');if(c)$('psd').hidden=true});
 $('tdq').addEventListener('click',function(){histOpen();Promise.all([fetch(READ_API+'?rows=1').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rows)ROWS=RF(j.rows)}),fetch(READ_API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att})].map(function(p){return p.catch(function(){})})).then(function(){if(!$('hist').hidden)histOpen()})});
 $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-h]');if(t)$('hist').hidden=true});
-window.__T={EMP:EMP,ORD:ORD,BOARDS:BOARDS,route:route,setSec:setSec,slog:slog,active:active,skOf:skOf,free:function(){busy=false;fromCam=false}};
+window.__T={EMP:EMP,ORD:ORD,BOARDS:BOARDS,route:route,setSec:setSec,slog:slog,active:active,skOf:skOf,free:function(){busy=false;fromCam=false},hw:hwScan};
+/* TEST 10/12/2026 · owner: «like the Aramex scanners» · (1) a handheld or Bluetooth scanner types the code + Enter → saved at once, small toast, no screens
+   (2) camera stays open 5 min and counts the scans of this round */
+var CS={n:0};function csPaint(){var b=document.getElementById('csn');if(b)b.textContent='✓ '+CS.n}
+var HW={buf:'',last:0,on:false,n:0};
+function hwT(k,h,p,msg){var t=document.getElementById('hwt');if(!t){t=document.createElement('div');t.id='hwt';document.body.appendChild(t)}
+  if(k==='ok')HW.n++;t.className='hwt '+(k==='ok'?'ok':k==='warn'?'warn':'bad');t.innerHTML='';var a=document.createElement('b'),b=document.createElement('span');
+  a.textContent=(k==='ok'?'✓ ':k==='warn'?'! ':'✕ ')+(p?(p.st==='RC'?noOf(p):p.no+' · '+nc(p.st)):h);b.textContent=(p?(k==='ok'?(en(p.st)||h):h+(msg?' · '+msg:'')):(msg||''))+(k==='ok'?'  ·  ✓ '+HW.n+' this round':'');
+  t.appendChild(a);if(b.textContent)t.appendChild(b);t.hidden=false;try{if(navigator.vibrate)navigator.vibrate(k==='ok'?60:[90,60,90])}catch(e){}
+  clearTimeout(hwT.t);hwT.t=setTimeout(function(){t.hidden=true},k==='ok'?1400:2600);try{showLast();showLog()}catch(e){}}
+function hwScan(c){c=String(c||'').trim().toUpperCase();if(!c)return;
+  if(isEmp(c)){HW.n=0;route(c);return}
+  if(!curEmp()){needCard();HW.on=true;hwT('bad','Scan your ID card first',null,'Then choose the operation.');HW.on=false;return}
+  if(!$('res').hidden)try{again()}catch(e){}
+  var sec=/^\d{8,}$/.test(c)?'awb':/^WD\d/.test(c)?'wood':'ops';setSec(sec);busy=false;fromCam=false;HW.on=true;try{route(c)}finally{HW.on=false}}
+document.addEventListener('keydown',function(e){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;var now=Date.now();
+  if(e.key==='Enter'||e.key==='Tab'){var c=HW.buf;HW.buf='';if(c.length>=4&&now-HW.last<250){e.preventDefault();hwScan(c)}return}
+  if(!e.key||e.key.length!==1)return;if(now-HW.last>120)HW.buf='';HW.buf+=e.key;HW.last=now});
+
 })();
 </script>
 <script>
@@ -1274,7 +1295,7 @@ var BUILD='20261209234542';
 </style>
 <button type="button" id="tkb">🧪 Test codes</button>
 <div id="tkp" hidden><div class="tk"><div class="th"><b>Test codes · tap = scan</b><span><button type="button" class="tx" id="tkr">Reset test</button> <button type="button" class="tx" id="tkc">Close</button></span></div>
-<p class="ti">This is the TEST copy. Nothing goes to the sheet or the dashboard. Tap a code to act as if the camera read it, or scan real stickers with the camera.</p>
+<p class="ti">This is the TEST copy. Nothing goes to the sheet or the dashboard. Tap a code = the same as a handheld scanner reading it (fast, no screens). Or scan real stickers with the camera.</p>
 <h3>1 · ID card</h3><div class="tg" id="tke"></div>
 <h3>2 · Order</h3><select id="tko"></select>
 <h3>Operation codes (Scan Operations)</h3><div class="tg" id="tks"></div>
@@ -1283,7 +1304,7 @@ var BUILD='20261209234542';
 </div></div>
 <script>(function(){var T=window.__T;
 function B(t,s,f,dn){var b=document.createElement('button');b.type='button';b.innerHTML=t+(s?'<small>'+s+'</small>':'');if(dn)b.className='dn';b.onclick=f;return b}
-function go(sec,code){document.getElementById('tkp').hidden=true;try{if(sec)T.setSec(sec)}catch(e){}T.free();try{T.route(code)}catch(e){alert(e.message)}}
+function go(sec,code){document.getElementById('tkp').hidden=true;try{T.hw(code)}catch(e){alert(e.message)}}
 function isDone(c){try{var L=T.slog();return T.active(L,c)>=0}catch(e){return false}}
 function fill(){var e=document.getElementById('tke');e.innerHTML='';Object.keys(T.EMP).forEach(function(k){e.appendChild(B(T.EMP[k][0],k+' · '+T.EMP[k][1],function(){go('',k)}))});
   var o=document.getElementById('tko'),sel=o.value;o.innerHTML='';T.ORD.slice().reverse().forEach(function(x){var op=document.createElement('option');op.value=x.no;op.textContent=x.cy+' · '+x.no+' · '+x.sku+(x.pkg?' · PKG':'');o.appendChild(op)});if(sel)o.value=sel;ops()}
