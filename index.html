@@ -576,7 +576,7 @@ function stgOpen(){var c=curEmp();if(!c){note('bad','Scan your ID card first',nu
   $('stg').innerHTML='<div class="sh"><i class="grab"></i><div class="shh"><span class="spav">'+initials(e[0])+'</span><span class="shn"><b>'+esc(e[0])+'</b><small>'+(isSup(c)?'Supervisor · ':'')+esc(e[1])+' · '+T+' scans today</small></span><button type="button" class="shx" data-k="_end">■ Stop</button></div>'
    +'<label class="shq" for="stgsel">Operation</label>'
    +'<div class="dd"><select id="stgsel">'+(first?'':'<option value="" selected disabled>Choose operation</option>')+GRP.map(op).join('')+'</select><span class="ddv" id="stgv"></span><span class="ddc">▾</span></div>'
-   +(isSup(c)?'<label class="shq" for="stgwho">Worker</label><div class="dd"><select id="stgwho">'+whoOpts(c,first)+'</select><span class="ddc">▾</span></div>':'')
+   /* owner 09/12/2026: no «Worker» list · every scan goes under the person whose ID card is in (faster) */
    +'<button type="button" class="shgo" data-k="_go">✓ Save</button></div>';
   if(first)$('stgsel').value=first;
   /* owner 05/12/2026: the ★ of the worker's own operation is red (shown over the closed drop-down) */
@@ -1246,7 +1246,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261207175738';
+var BUILD='20261209234542';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
