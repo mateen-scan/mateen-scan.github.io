@@ -830,7 +830,7 @@ function flash(k,h,p,msg){if(k==='wait')return;if(k==='ok'){CS.n++;csPaint()}var
   try{if(navigator.vibrate)navigator.vibrate(k==='ok'?60:[90,60,90])}catch(e){}
   clearTimeout(flash.t);flash.t=setTimeout(function(){f.hidden=true},k==='ok'?1000:1600);
   showLast();setTimeout(function(){busy=false},120)}/* owner 10/12/2026: after a refused code the next one is read at once */
-function route(t){if(SEC!=='awb'&&SEC!=='wood')tsLoad();if(isEmp(t)){handleEmp(t);return}if(SEC==='awb')handleAwb(t);else if(SEC==='wood')handleWood(t);else handle(t)}
+function route(t){if(SEC!=='awb'&&SEC!=='wood'&&ORD.some(function(o){return o.ap.indexOf('PB')>=0}))tsLoad();/* owner 10/12/2026: the tag reader (big download) only loads when a cycle has BASE codes */if(isEmp(t)){handleEmp(t);return}if(SEC==='awb')handleAwb(t);else if(SEC==='wood')handleWood(t);else handle(t)}
 /* decoders: the phone's own BarcodeDetector (Android Chrome) + zxing-cpp (wasm) for iPhone and as a second try; jsQR (plain JS) if the wasm reader cannot load.
    Every reader returns a list of {t:text, p:[4 corners]} in the pixels of the picture it was given, so a tap can be matched to one code. */
 /* owner 29/11/2026: each section reads only its own barcode · «Scan operations» = our QR task codes (ORDER.STAGE) · «Scan BOLISA» = the Aramex waybill barcode (Code 128) */
@@ -906,14 +906,14 @@ function start(){home();if(stream)stop();busy=false;fromCam=true;if(SEC!=='awb'&
   if(!canLive()){if(liveFail){photo();return}askPhoto({name:window.isSecureContext?'NoCamera':'NotHttps'});return}
   CS.n=0;csPaint();var my=++sid,v=$('v'),req;seen={};tipMsg=null;$('cam').hidden=false;paint();showLast();
   clearTimeout(idleT);idleT=setTimeout(function(){if(my===sid){fromCam=false;stop()}},300000);   /* nothing scanned for 90 s: close the camera */
-  try{req=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}catch(e){liveFail=true;stop();askPhoto(e);return}
+  try{req=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:SEC==='awb'?1920:1280},height:{ideal:SEC==='awb'?1080:720}},audio:false})}catch(e){liveFail=true;stop();askPhoto(e);return}
   req.then(function(s){if(my!==sid){s.getTracks().forEach(function(t){t.stop()});throw {name:'Cancelled'}}
     stream=s;v.srcObject=s;
     try{var tr=s.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.indexOf('continuous')>=0)tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){})}catch(e){}
     return v.play()}).then(function(){if(my!==sid)return;var n=0,fly=false;BD=mkBD();
     if(!BD&&!hasSoft()){liveFail=true;stop();askPhoto({name:'NoScanner'});return}
     timer=setInterval(function(){if(busy||!stream||!v.videoWidth||fly)return;fly=true;n++;var job;
-      try{if(SEC==='wood'){var g=aimFrame(v);job=BD&&(!hasSoft()||n%3)?bdList(BD,g.c,g):softList(g)}else job=BD&&(!hasSoft()||n%3)?bdList(BD,v,null):softList(frame(v,0,0,v.videoWidth,v.videoHeight,Math.min(1,(zw()&&!zwBad?1920:1280)/Math.max(v.videoWidth,v.videoHeight))))}catch(e){fly=false;return}
+      try{if(SEC==='wood'){var g=aimFrame(v);job=BD&&(!hasSoft()||n%10)?bdList(BD,g.c,g):softList(g)}else job=BD&&(!hasSoft()||n%10)?bdList(BD,v,null):softList(frame(v,0,0,v.videoWidth,v.videoHeight,Math.min(1,(zw()&&!zwBad?1920:1280)/Math.max(v.videoWidth,v.videoHeight))))}catch(e){fly=false;return}
       job.then(function(L){fly=false;if(my!==sid||!stream||busy)return;var now=Date.now();L.forEach(function(a){if(a.p)seen[a.t]={p:a.p,at:now}});paint();
         var t=auto(L,v,now);if(t){lastHit={t:t,at:now};hit(t)}},function(){fly=false})},80)
   }).catch(function(e){if((e&&e.name==='Cancelled')||my!==sid)return;liveFail=true;stop();askPhoto(e)})}
@@ -1269,7 +1269,7 @@ document.addEventListener('keydown',function(e){var a=document.activeElement;if(
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210001715';
+var BUILD='20261210002012';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
