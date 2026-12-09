@@ -832,7 +832,11 @@ function flash(k,h,p,msg){if(k==='wait')return;if(k==='ok'){CS.n++;csPaint()}var
   try{if(navigator.vibrate)navigator.vibrate(k==='ok'?60:[90,60,90])}catch(e){}
   clearTimeout(flash.t);flash.t=setTimeout(function(){f.hidden=true},k==='ok'?1000:1600);
   showLast();setTimeout(function(){busy=false},120)}/* owner 10/12/2026: after a refused code the next one is read at once */
-function route(t){if(SEC!=='awb'&&SEC!=='wood'&&ORD.some(function(o){return o.ap.indexOf('PB')>=0}))tsLoad();/* owner 10/12/2026: the tag reader (big download) only loads when a cycle has BASE codes */if(isEmp(t)){handleEmp(t);return}if(SEC==='awb')handleAwb(t);else if(SEC==='wood')handleWood(t);else handle(t)}
+function route(t){if(SEC!=='awb'&&SEC!=='wood'&&ORD.some(function(o){return o.ap.indexOf('PB')>=0}))tsLoad();/* owner 10/12/2026: the tag reader (big download) only loads when a cycle has BASE codes */
+  /* owner 10/12/2026: every barcode has its own place · ID card only from the ID card square, task codes only from Scan Operations, waybills only from Scan BOLISA, boards only from Wood check */
+  var T0=String(t||'').trim().toUpperCase().replace(/\s+/g,''),isE=isEmp(T0);
+  if(SEC==='emp'){if(isE){handleEmp(t);return}beep(false);wrongSec('ID card',(isWood(T0)?'This is a wood board code · scan it from Wood check.':/^\d{10,12}$/.test(T0)?'This is an Aramex waybill · scan it from Scan BOLISA.':parse(T0)?'This is a task code · scan it from Scan Operations.':'This is not an ID card.')+' Here only the ID card is read.');return}
+  if(isE){beep(false);wrongSec(SEC==='awb'?'Scan BOLISA':SEC==='wood'?'Wood check':'Scan Operations','This is an ID card · scan it from the ID card square on the home page.');return}if(SEC==='awb')handleAwb(t);else if(SEC==='wood')handleWood(t);else handle(t)}
 /* decoders: the phone's own BarcodeDetector (Android Chrome) + zxing-cpp (wasm) for iPhone and as a second try; jsQR (plain JS) if the wasm reader cannot load.
    Every reader returns a list of {t:text, p:[4 corners]} in the pixels of the picture it was given, so a tap can be matched to one code. */
 /* owner 29/11/2026: each section reads only its own barcode · «Scan operations» = our QR task codes (ORDER.STAGE) · «Scan BOLISA» = the Aramex waybill barcode (Code 128) */
@@ -840,7 +844,7 @@ var SEC='ops';
 /* waybill number → [order, pieces, cycle] · from the cycle's Aramex waybill file (NOV.08 · 34 waybills) */
 var AWB={};
 var OPTM={formats:['QRCode'],tryHarder:true,maxNumberOfSymbols:24},zwBad=false;
-function setSec(x){SEC=x;OPTM.formats=x==='awb'?['Code128','QRCode']:['QRCode'];var h=document.getElementById('camsec');if(h)h.textContent=x==='awb'?'BOLISA':x==='wood'?'WOOD CHECK':'OPERATIONS'}
+function setSec(x){SEC=x;OPTM.formats=x==='awb'?['Code128','QRCode']:['QRCode'];var h=document.getElementById('camsec');if(h)h.textContent=x==='awb'?'BOLISA':x==='wood'?'WOOD CHECK':x==='emp'?'ID CARD':'OPERATIONS'}
 function zw(){return !!(window.ZXingWASM&&ZXingWASM.readBarcodes)}
 function mkBD(){try{return 'BarcodeDetector' in window?new BarcodeDetector({formats:SEC==='awb'?['code_128','qr_code']:['qr_code']}):null}catch(e){return null}}
 function hasSoft(){return (zw()&&!zwBad)||(!!window.jsQR&&SEC!=='awb')}
@@ -1112,7 +1116,7 @@ function needCard(){var b=$('empb');if(b){b.classList.remove('nudge');void b.off
 function setMode(m){MODE=m;ls('mode',m);paintMode();empBar()}
 paintMode();
 $('scan').addEventListener('click',function(){if(!curEmp()){needCard();return}setMode('ops');if(!grpOf(curSel()||''))stgOpen()});
-$('empb').addEventListener('click',function(ev){if(ev.target&&ev.target.className==='ex'){punch(curEmp(),'out');setEmp(null);setMode('');return}if(curEmp())stgOpen();else{setSec('ops');start()}});
+$('empb').addEventListener('click',function(ev){if(ev.target&&ev.target.className==='ex'){punch(curEmp(),'out');setEmp(null);setMode('');return}if(curEmp())stgOpen();else{setSec('emp');start()}});
 $('nstg').addEventListener('click',function(){progOpen()});/* owner 05/12/2026: Stages = progress of every stage */
 $('nfab').addEventListener('click',function(){if(!curEmp()){needCard();return}if(!MODE){pickNudge();return}scanGo(MODE)});
 function pickNudge(){beep(false);['scan','awb'].forEach(function(id){var b=$(id);if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}})}
@@ -1242,7 +1246,7 @@ function hwT(k,h,p,msg){var t=document.getElementById('hwt');if(!t){t=document.c
   t.appendChild(a);if(b.textContent)t.appendChild(b);t.hidden=false;try{if(navigator.vibrate)navigator.vibrate(k==='ok'?60:[90,60,90])}catch(e){}
   clearTimeout(hwT.t);hwT.t=setTimeout(function(){t.hidden=true},k==='ok'?1400:2600);try{showLast();showLog()}catch(e){}}
 function hwScan(c){c=String(c||'').trim().toUpperCase();if(!c)return;
-  if(isEmp(c)){HW.n=0;route(c);return}
+  if(isEmp(c)){HW.n=0;setSec('emp');route(c);return}
   if(!curEmp()){needCard();HW.on=true;hwT('bad','Scan your ID card first',null,'Then choose the operation.');HW.on=false;return}
   if(!$('res').hidden)try{again()}catch(e){}
   var sec=/^\d{8,}$/.test(c)?'awb':/^WD\d/.test(c)?'wood':'ops';setSec(sec);busy=false;fromCam=false;HW.on=true;try{route(c)}finally{HW.on=false}}
@@ -1277,7 +1281,7 @@ document.addEventListener('keydown',function(e){var a=document.activeElement;if(
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210005110';
+var BUILD='20261210005347';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
