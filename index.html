@@ -656,7 +656,7 @@ function askUndo(code){doUndo(code,true)}   /* undo from the records: at once, t
 var DONE=null;try{DONE=JSON.parse(ls('done')||'null')}catch(e){}
 function pull(){if(testMode()||gas()||Date.now()-pulled<9000)return;pulled=Date.now();var at=Date.now();
   fetch(API+'?rows=1').then(function(r){return r.json()}).then(function(j){if(!j||!j.ok||!j.rows)return;var D={},RR=RF(j.rows);
-    RR.forEach(function(r){if(r.status==='done')(D[r.order]=D[r.order]||{})[r.stage]=1});ROWS=RR;DONE={at:at,d:D};if(!$('prg').hidden)progPaint();fetch(API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att}).catch(function(){});ls('done',JSON.stringify(DONE));heal(j.rows)}).catch(function(){pulled=0})}
+    RR.forEach(function(r){if(r.status==='done')(D[r.order]=D[r.order]||{})[r.stage]=1;else if(r.status==='undone'&&D[r.order])delete D[r.order][r.stage]});ROWS=RR;DONE={at:at,d:D};if(!$('prg').hidden)progPaint();fetch(API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att}).catch(function(){});ls('done',JSON.stringify(DONE));heal(j.rows)}).catch(function(){pulled=0})}
 function prog(p){var ap=AP[p.no];if(!ap||!DONE||!DONE.d)return null;var D={},k,L=slog(),i,x,q,d=0,nx=null;for(k in (DONE.d[p.no]||{}))D[k]=1;
   for(i=L.length-1;i>=0;i--){x=L[i];q=parse(x.c);if(!q||q.no!==p.no||(x.m||'test')!=='live')continue;
     if(x.s==='queued')D[q.st]=1;else if(x.s==='undoq')delete D[q.st];else if(x.t>DONE.at){if(x.s==='ok')D[q.st]=1;else delete D[q.st]}}
@@ -720,6 +720,8 @@ function handle(raw,via){var p=parse(raw);if(!p){beep(false);wrongSec('Scan Oper
     if(i>=0){beep(false);note('warn','Already done',p,'Test mode · scanned before on this phone.');return}
     addLog(p.code,'ok');beep(true);count(1);showDone(p,'Test mode · saved on this phone only.');return}
   if(i>=0){beep(false);note('warn','Already done',p,L[i].s==='queued'?'Already saved on this phone · waiting for internet.':'This task was scanned before on this phone.');return}
+  /* owner 10/12/2026: a task already done in the sheet (from any phone or the dashboard) is refused at once · no beep, no record */
+  if(DONE&&DONE.d&&DONE.d[p.no]&&DONE.d[p.no][p.st]){beep(false);note('warn','Already done',p,'This task is already done in the sheet.');return}
   /* owner 25/11/2026 (16:30): no «Saving…» screen · the scan shows as done at once and is sent in the background;
      if the dashboard answers «already done» or refuses it, the scan is taken back and the screen (or a note) says so */
   beep(true);count(1);addLog(p.code,'ok');showDone(p,'');
@@ -727,7 +729,7 @@ function handle(raw,via){var p=parse(raw);if(!p){beep(false);wrongSec('Scan Oper
   job.then(function(j){obDel(p.code);
     if(j&&j.setup){takeBack(p,'bad','Not set up','The bridge link is missing. Ask the office.');return}
     if(j&&j.ok&&!j.dup){pull();return}
-    if(j&&j.ok&&j.dup){takeBack(p,'warn','Already done','This task was scanned before.');return}
+    if(j&&j.ok&&j.dup){if(DONE&&DONE.d)(DONE.d[p.no]=DONE.d[p.no]||{})[p.st]=1;takeBack(p,'warn','Already done','This task was scanned before.');return}
     takeBack(p,'bad','Not accepted','The dashboard refused this code ('+(j&&j.err||'error')+').')
   },function(){obDel(p.code);var M=slog(),k=active(M,p.code);if(k<0||M[k].s!=='ok')return;   /* undone meanwhile: nothing to send */
     M[k].s='queued';setLog(M);var q=queue();if(q.indexOf(p.code)<0){q.push(p.code);setQueue(q)}
@@ -1245,7 +1247,7 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210002012';
+var BUILD='20261210002900';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
