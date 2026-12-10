@@ -437,6 +437,106 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
 .qrun{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.qrun b{display:block;margin-bottom:8px;font-size:13.5px}.qrun .bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.qrun .bar i{display:block;height:100%;background:var(--olive,#75734B)}
 .ord.bk{position:relative}.ord.bk .oh{padding-left:52px}.qsel{position:absolute;left:12px;top:14px;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;z-index:1}.qsel.on{background:var(--olive,#75734B);border-color:var(--olive,#75734B)}.qsel.nil{border-color:transparent;color:var(--ok);background:transparent}
 </style>
+<script>/* MATEEN SCAN language: ar (default) · bn · en */(function(){var L='ar';try{L=localStorage.getItem('lang')||'ar'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='ar';var d=document.documentElement;d.lang=L;d.dir=L==='ar'?'rtl':'ltr';d.setAttribute('data-lang',L)})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* ===== MATEEN SCAN · new skin (cream · olive · brown) · AR/BN/EN ===== */
+:root{--ivory:#F6F0E4;--walnut:#6A4631;--olive:#5B6B3B;--ok:#5B6B3B;--line:#E4D9C4;--soft:#EFE6D3;--ink:#3A2A1E;--mute:#8A7863;--copper:#B06534;--sand:#C9AF96;
+ --f:'Alexandria','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html[data-lang=bn]{--f:'Noto Sans Bengali','Alexandria',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--ivory);font-size:14.5px}
+.tile,.empb,.sq,.oh,.so,.si,.hr,.nt{text-align:start}
+/* ---- colours of the old blocks → new palette ---- */
+.btn.pri,.shgo,.mb,.tabs button.on,.chips button.on,.qdo,.aqs{background:var(--olive);border-color:var(--olive);color:#fff}
+.chips.cyc button.on{background:var(--walnut);border-color:var(--walnut)}
+.big.wait{background:var(--olive)}
+#res.wait h2{color:var(--olive)}
+.shx,.shat{color:var(--walnut)}
+.sq .sqt{background:#4A3424}
+.empb.sq{background:var(--walnut);color:#fff}
+.empb.sq.on{background:var(--olive);color:#fff}
+.empb.sq.on.ship{background:var(--walnut)}
+.empb .av{background:#EFE6D3;color:var(--walnut)}
+.empb .ex{background:#fff;color:var(--bad)}
+.sq.today{background:#EFE6D3;color:var(--walnut)}
+.sq.today.has .sqt{background:var(--olive)!important}
+.sq.today .pl{background:var(--walnut);color:#fff}
+.sq .sqt svg{color:#E9D9B8}
+.tile{border:1.5px solid var(--line);box-shadow:none;background:#FBF7EE;border-radius:18px;min-height:78px}
+.tile.main{background:var(--olive);border-color:var(--olive);box-shadow:0 8px 18px rgba(91,107,59,.22)}
+.tile .ti{background:transparent;color:var(--walnut);width:46px;height:46px}.tile .ti svg{width:36px;height:36px}
+.tile.main .ti{background:transparent;color:#fff}
+#awb{background:#FBF7EE;border-color:var(--line);box-shadow:none}
+#awb .ti{background:transparent;color:var(--walnut)}#awb .tt b,#awb .tgo{color:var(--walnut)}#awb .tt em{color:var(--mute)}
+.tt b{font-size:18px}
+.tile.dim{opacity:1}.tile.locked{opacity:1;filter:none}
+.tile.pick{border-color:var(--olive);box-shadow:0 0 0 3px rgba(91,107,59,.25)}
+.home{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+#inst{background:var(--olive);box-shadow:none}
+#scan.pick .tgo .rd{color:#fff}#awb.pick .tgo .rd{color:var(--olive)}#wood.pick .tgo .rd{background:var(--olive);border-color:var(--olive)}
+.hint{margin:6px 18px 0;text-align:center;font-weight:600}
+.hd .bt b{color:var(--walnut);font-size:19px;letter-spacing:0}
+.bell{border-color:var(--line)}
+.lastc,.logc,.hr,.nt,.sl,.si,.ord,.pgc,.pr,.asgr{background:#FBF7EE}
+/* ---- big start button · title · art ---- */
+.qs{padding:8px 18px 0}.qt{margin:0;font-size:25px;font-weight:800;color:var(--walnut);line-height:1.3}
+.bgo{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:14px 14px 0;min-height:58px;padding:0 22px;border-radius:14px;background:var(--olive);color:#fff;font-weight:800;font-size:18px;box-shadow:0 8px 18px rgba(91,107,59,.3)}
+.bgo svg{width:28px;height:28px}
+.art{margin:18px 18px 0;opacity:.9}.art svg{display:block;width:100%;height:auto;max-height:110px}
+/* ---- badge screen ---- */
+.badge{display:none}
+body.nocard .badge{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 60px);padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+body.nocard .hd,body.nocard .hint,body.nocard .tiles,body.nocard .qs,body.nocard .art,body.nocard .bgo,body.nocard .logc,body.nocard #nb{display:none!important}
+body.nocard .home{padding-bottom:0}
+.glb{align-self:flex-start;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--walnut);background:#FBF7EE;border:1px solid var(--line)}
+.glb svg{width:24px;height:24px}
+.bgt{text-align:center;margin-top:18px}.bgt b{display:block;font-size:32px;font-weight:800;color:var(--walnut)}.bgt span{display:block;margin-top:8px;font-size:17px;font-weight:600;color:var(--ink)}
+.bgi{width:min(62vw,240px);height:auto;margin:22px 0;flex:1 1 auto;max-height:340px}
+.bgb{width:100%;max-width:440px}
+.bgbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:14px;background:var(--olive);color:#fff;font-weight:800;font-size:19px;box-shadow:0 8px 18px rgba(91,107,59,.3)}
+.bgbtn svg{width:28px;height:28px}
+/* ---- nav ---- */
+.nb{background:#FBF7EE;border-top:1px solid var(--line);z-index:4}
+.nb button{font-size:11.5px;min-width:64px;gap:4px}.nb button.on{color:var(--olive)}
+.nb button.on::after{content:'';display:block;width:30px;height:3px;border-radius:3px;background:var(--olive);margin-top:1px}
+body.moreopen .nb{z-index:7}
+/* ---- More ---- */
+.more{background:var(--ivory);overflow-y:auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.mh{justify-content:flex-start;padding:6px 2px 0}.mt{font-size:28px;font-weight:800;color:var(--walnut)}
+.mlist{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;border-radius:16px;background:#FBF7EE;border:1px solid var(--line);text-align:start;font-weight:700;font-size:16px;color:var(--ink)}
+.mi i{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--walnut);display:grid;place-items:center;flex:none}.mi i svg{width:24px;height:24px}
+.mi.end{color:var(--bad)}.mi.end i{color:var(--bad)}
+.mi.lang{flex-wrap:wrap}.mi.lang>span{flex:1}
+.seg{display:flex;gap:6px;width:100%;margin-top:4px}.seg button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;color:var(--walnut)}.seg button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+/* ---- sheets ---- */
+.shgo{border-radius:14px}
+/* ---- RTL ---- */
+html[dir=rtl] .app,html[dir=rtl] #ntf,html[dir=rtl] #hist,html[dir=rtl] #prg,html[dir=rtl] #psd,html[dir=rtl] #adm,html[dir=rtl] #res,html[dir=rtl] #stg,html[dir=rtl] .more{direction:rtl}
+html[dir=rtl] .camh{direction:rtl}
+html[dir=rtl] .tgo,html[dir=rtl] .hr .n,html[dir=rtl] .so .rt,html[dir=rtl] .sl .sw2,html[dir=rtl] .si .go,html[dir=rtl] .nt em,html[dir=rtl] .asgh small,html[dir=rtl] .onx em,html[dir=rtl] .shx{margin-left:0;margin-right:auto}
+html[dir=rtl] .hr .n,html[dir=rtl] .so .rt,html[dir=rtl] .sl .sw2,html[dir=rtl] .cntw .dt,html[dir=rtl] .att span{text-align:left}
+html[dir=rtl] .tgo svg,html[dir=rtl] .si .go,html[dir=rtl] .spt .bk svg,html[dir=rtl] .ah .ic svg{transform:scaleX(-1)}
+html[dir=rtl] .empb .ex{right:auto;left:10px}
+html[dir=rtl] .bell i{right:auto;left:-3px}
+html[dir=rtl] .sq.today .sqt small{right:auto;left:12px;text-align:left}
+html[dir=rtl] .sq.today .dt{text-align:right}
+html[dir=rtl] .qsel{left:auto;right:12px}
+html[dir=rtl] .ord.bk .oh,html[dir=rtl] .ord.o2.bk .oh{padding-left:14px;padding-right:52px}
+html[dir=rtl] .dd select{padding:14px 14px 14px 44px}
+html[dir=rtl] .ddc{right:auto;left:16px}
+html[dir=rtl] .ddv{left:44px;right:16px}
+html[dir=rtl] .live{margin-left:0;margin-right:7px}
+html[dir=rtl] .mk{margin-left:0;margin-right:8px}
+html[dir=rtl] .awt em{margin:0 0 4px 6px}
+html[dir=rtl] .stl,html[dir=rtl] .stgt,html[dir=rtl] .chips{direction:rtl}
+html[dir=rtl] .acf i{margin-left:0;margin-right:-14px}html[dir=rtl] .acf select{padding:0 0 0 20px}
+html[dir=rtl] input[type=search],html[dir=rtl] #aq{text-align:right}
+html[dir=rtl] .hh{justify-content:flex-start}
+html[dir=rtl] .flash b{direction:rtl}
+html[dir=rtl] .lock form,html[dir=rtl] .lock input{direction:rtl}
+
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -451,7 +551,7 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
     <button type="button" class="tile" id="wood"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2"/><rect x="7" y="7.5" width="10" height="3" rx=".6"/><rect x="7" y="13.5" width="10" height="3" rx=".6"/></svg></span><span class="tt"><b>Wood check</b><em>Board receiving</em></span><span class="tgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
   </div>
   <button id="inst" type="button" hidden><svg class="dli" viewBox="0.6 0.2 22.8 27.6" aria-hidden="true"><g fill="#fff" stroke="#1B1B1B" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><path d="M9.5 15V2.6A1.6 1.6 0 0 1 11.1 1h1.8a1.6 1.6 0 0 1 1.6 1.6V15H22L12 27 2 15z"/></g></svg>Download MATEEN SCAN App</button>
-  <div id="ios" hidden>📲 To install: tap Share <b>⎋</b>, then <b>Add to Home Screen</b></div>
+  <div id="ios" hidden>📲 To install: tap Share ⎋, then Add to Home Screen</div>
   <div id="mode" hidden>TEST MODE · saved on this phone only</div>
   <div id="queue"></div>
   <div class="logc" id="logc"></div>
@@ -549,7 +649,7 @@ function left(k){var D=(DONE&&DONE.d)||{},n=0;ORD.forEach(function(o){var need=k
 function empBar(){var b=$('empb');if(!b)return;var c=curEmp(),sel=curSel(),ship=MODE==='awb',fo=ship?awbFor():curFor(),sg=grpOf(sel||'');b.className='sq empb'+(c?' on':'')+(c&&ship?' ship':'');/* owner 05/12/2026: with Scan BOLISA selected the card shows Shipping */
   if(c){b.innerHTML='<span class="sqt"><span class="av">'+initials(EMP[c][0])+'</span><b>'+esc(EMP[c][0])+'</b><small>'+(inAt(c)?'Start '+inAt(c):'')+(fo&&fo!==c?(inAt(c)?' · ':'')+'for '+esc(EMP[fo][0]):'')+'</small></span>'
     +'<span class="sqb"><span class="op">'+(ship?'Shipping':sg?esc(sg[0]):'Choose operation')+'</span></span><span class="ex">■ Stop</span>'}
-  else b.innerHTML='<span class="sqt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="2.3"/><path d="M14 10h4M14 14h3"/></svg><b>Scan<br>Start</b></span><span class="sqb"><span class="op">Supervisor ID card</span><span class="pl">ID</span></span>';
+  else b.innerHTML='<span class="sqt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="2.3"/><path d="M14 10h4M14 14h3"/></svg><b>Scan Start</b></span><span class="sqb"><span class="op">Supervisor ID card</span><span class="pl">ID</span></span>';
   var h=$('camemp');if(h)h.textContent=c?' · '+EMP[c][0]+(sg?' · '+sg[0]:''):'';if(typeof MODE!=='undefined')paintMode()}
 function skKey(key){for(var i=0;i<SK.length;i++)if(SK[i][0]===key)return SK[i];return null}
 function initials(n){return String(n).charAt(0).toUpperCase()}/* owner 05/12/2026: one letter only */
@@ -573,7 +673,7 @@ function stgOpen(){var c=curEmp();if(!c){note('bad','Scan your ID card first',nu
   function op(g){var mine=MG.indexOf(g)>=0,w=grpWho(g).map(function(id){var x=EMP['MT-EMP-'+id];return x?x[0]:id}).join(' / ');
     return '<option value="'+g[0]+'">'+esc((mine?'★ ':'')+g[0]+'  ('+g[1].join(' · ')+')'+(mine||isSup(c)||!w?'':'  —  '+w))+'</option>'}
   var first=sel||(MG[0]&&MG[0][0])||'';
-  $('stg').innerHTML='<div class="sh"><i class="grab"></i><div class="shh"><span class="spav">'+initials(e[0])+'</span><span class="shn"><b>'+esc(e[0])+'</b><small>'+(isSup(c)?'Supervisor · ':'')+esc(e[1])+' · '+T+' scans today</small></span><button type="button" class="shx" data-k="_end">■ Stop</button></div>'
+  $('stg').innerHTML='<div class="sh"><i class="grab"></i><div class="shh"><span class="spav">'+initials(e[0])+'</span><span class="shn"><b>'+esc(e[0])+'</b><small>'+(isSup(c)&&String(e[1]).indexOf('Supervisor')<0?'Supervisor · ':'')+esc(e[1])+' · '+T+' scans today</small></span><button type="button" class="shx" data-k="_end">■ Stop</button></div>'
    +'<label class="shq" for="stgsel">Operation</label>'
    +'<div class="dd"><select id="stgsel">'+(first?'':'<option value="" selected disabled>Choose operation</option>')+GRP.map(op).join('')+'</select><span class="ddv" id="stgv"></span><span class="ddc">▾</span></div>'
    /* owner 09/12/2026: no «Worker» list · every scan goes under the person whose ID card is in (faster) */
@@ -1257,11 +1357,509 @@ $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.targ
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210005347';
+var BUILD='20261210110500';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
   setTimeout(chk,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
+
+</script>
+<script>
+/* MATEEN SCAN · texts in Arabic and Bengali · source text is the English of the original app (nothing else in the app reads these words) */
+var MT_D={
+/* ---- app / home ---- */
+'MATEEN SCAN':['مسح متين','মাতিন স্ক্যান'],
+'Scan Done Today':['مسحات اليوم','আজকের স্ক্যান'],
+'Days ›':['الأيام ›','দিন ›'],
+'Scan Start':['مسح للبدء','স্ক্যান করে শুরু'],
+'Supervisor ID card':['بطاقة المشرف','সুপারভাইজার কার্ড'],
+'Choose operation':['اختر العملية','অপারেশন বেছে নিন'],
+'Select what to scan, then tap the round scan button':['اختر نوع المسح ثم اضغط «بدء المسح»','কী স্ক্যান করবেন বেছে নিন, তারপর «স্ক্যান শুরু» চাপুন'],
+'Tap the round scan button below to scan':['اضغط «بدء المسح» بالأسفل','স্ক্যান করতে নিচে «স্ক্যান শুরু» চাপুন'],
+'Scan Start with the supervisor ID card to unlock':['امسح بطاقة المشرف لبدء العمل','কাজ শুরু করতে সুপারভাইজার কার্ড স্ক্যান করুন'],
+'Scan Operations':['مسح عملية','অপারেশন স্ক্যান'],
+'Operation Barcodes':['باركود العمليات','অপারেশন বারকোড'],
+'Scan BOLISA':['مسح بوليصة','বোলিসা স্ক্যান'],
+'Aramex Airwaybills':['بوالص أرامكس','আরামেক্স বোলিসা'],
+'Airwaybills':['البوالص','বোলিসা'],
+'Wood check':['فحص الأخشاب','কাঠ যাচাই'],
+'Board receiving':['استلام الألواح','বোর্ড রিসিভ'],
+'Download MATEEN SCAN App':['تحميل تطبيق مسح متين','মাতিন স্ক্যান অ্যাপ ডাউনলোড'],
+'TEST MODE · saved on this phone only':['وضع التجربة · محفوظ على هذا الجهاز فقط','টেস্ট মোড · শুধু এই ফোনে সেভ হয়'],
+'RECORDS':['السجل','রেকর্ড'],
+'Records':['السجل','রেকর্ড'],
+'LAST SCAN':['آخر مسحة','শেষ স্ক্যান'],
+'No scans yet':['لا توجد مسحات','এখনও কোনো স্ক্যান নেই'],
+'Home':['المسح','স্ক্যান'],
+'Scan':['المسح','স্ক্যান'],
+'Stages':['المراحل','ধাপ'],
+'Admin':['الإدارة','অ্যাডমিন'],
+'More':['المزيد','আরও'],
+'Back':['رجوع','ফিরুন'],
+'← Back':['← رجوع','← ফিরুন'],
+'Clear':['تفريغ','পরিষ্কার'],
+'Cancel':['إلغاء','বাতিল'],
+'Save':['حفظ','সেভ'],
+'✓ Save':['✓ حفظ','✓ সেভ'],
+'Saved':['تم الحفظ','সেভ হয়েছে'],
+'✓ Saved':['✓ تم الحفظ','✓ সেভ হয়েছে'],
+'Defaults':['الافتراضي','ডিফল্ট'],
+'Done':['تم','সম্পন্ন'],
+'Unlock':['دخول','প্রবেশ'],
+'Undo':['تراجع','বাতিল করুন'],
+'Undone':['تم التراجع','বাতিল হয়েছে'],
+'UNDONE':['تم التراجع','বাতিল হয়েছে'],
+'Take photo':['التقاط صورة','ছবি তুলুন'],
+'■ Stop':['■ إنهاء','■ শেষ'],
+'⌖ Scan again':['⌖ امسح مرة أخرى','⌖ আবার স্ক্যান'],
+'⌖ Scan next':['⌖ امسح التالي','⌖ পরেরটি স্ক্যান'],
+'✕ Cancel':['✕ إلغاء','✕ বাতিল'],
+'Start':['بدء','শুরু'],
+'Shipping':['الشحن','শিপিং'],
+'SHIPPING':['الشحن','শিপিং'],
+'for':['لـ','জন্য'],
+'Worker':['الموظف','কর্মী'],
+'WORKER':['الموظف','কর্মী'],
+'Operation':['العملية','অপারেশন'],
+'FIRST':['البداية','শুরু'],
+'LAST':['النهاية','শেষ'],
+'SCANS':['المسحات','স্ক্যান'],
+'THIS PHONE':['هذا الجهاز','এই ফোন'],
+'BOTH PHONES':['كل الأجهزة','দুই ফোন'],
+'scans':['مسحات','স্ক্যান'],
+'stages':['مراحل','ধাপ'],
+'Pieces':['قطعة','পিস'],
+'orders':['طلب','অর্ডার'],
+'order':['طلب','অর্ডার'],
+'tasks':['مهمة','কাজ'],
+'ready':['جاهز','প্রস্তুত'],
+/* ---- operations (main groups) ---- */
+'Cutting':['القص','কাটিং'],'CUTTING':['القص','কাটিং'],
+'Drilling':['الحفر','ড্রিলিং'],'DRILLING':['الحفر','ড্রিলিং'],
+'Balancing':['الموازنة','ব্যালেন্সিং'],'BALANCING':['الموازنة','ব্যালেন্সিং'],
+'Shoreet':['الشريط','এজ ব্যান্ড'],'SHOREET':['الشريط','এজ ব্যান্ড'],
+'Extras':['إضافات','অতিরিক্ত'],'EXTRAS':['إضافات','অতিরিক্ত'],
+'Packing':['التغليف','প্যাকিং'],'PACKING':['التغليف','প্যাকিং'],
+/* ---- stages ---- */
+'Tab cutting':['قص السطح','টপ কাটিং'],
+'Body cutting':['قص الهيكل','বডি কাটিং'],
+'Back & decor cutting':['قص الظهر والديكور','ব্যাক ও ডেকর কাটিং'],
+'Back & decor':['الظهر والديكور','ব্যাক ও ডেকর'],
+'Tab balancing':['موازنة السطح','টপ ব্যালেন্সিং'],
+'Base balancing':['موازنة القاعدة','বেস ব্যালেন্সিং'],
+'Body balancing':['موازنة الهيكل','বডি ব্যালেন্সিং'],
+'Tab Shoreet':['شريط السطح','টপ এজ ব্যান্ড'],
+'Base Shoreet':['شريط القاعدة','বেস এজ ব্যান্ড'],
+'Body Shoreet':['شريط الهيكل','বডি এজ ব্যান্ড'],
+'Long cladding':['التكسيات الطويلة','লং ক্ল্যাডিং'],
+'IKEA design':['تصميم إيكيا','আইকেইএ ডিজাইন'],
+'LED in top':['LED في السطح','টপে এলইডি'],
+'Accessories':['الإكسسوارات','এক্সেসরিজ'],
+'Tab wrapping':['تغليف السطح','টপ র‍্যাপিং'],
+'Body filling':['تعبئة الهيكل','বডি ফিলিং'],
+'Body box wrapping':['تغليف كرتون الهيكل','বডি বক্স র‍্যাপিং'],
+'PKG wrapping':['تغليف البكج','প্যাকেজ র‍্যাপিং'],
+'Waybill boxes':['طرود البوليصة','বোলিসা বক্স'],
+'Wood received':['استلام اللوح','কাঠ রিসিভ'],
+'AWB piece':['بوليصة · قطعة','বোলিসা · পিস'],
+'Cutting (C1 · C2 · C3)':['القص (C1 · C2 · C3)','কাটিং (C1 · C2 · C3)'],
+'Drilling (D1)':['الحفر (D1)','ড্রিলিং (D1)'],
+'Balancing (B1 · B2 · B3)':['الموازنة (B1 · B2 · B3)','ব্যালেন্সিং (B1 · B2 · B3)'],
+'Shoreet (S1 · S2 · S3)':['الشريط (S1 · S2 · S3)','এজ ব্যান্ড (S1 · S2 · S3)'],
+'TAB box':['طرد السطح','টপ বক্স'],
+'BODY box':['طرد الهيكل','বডি বক্স'],
+'box':['طرد','বক্স'],
+'TAB':['السطح','টপ'],
+'BODY':['الهيكل','বডি'],
+'DECOR':['الديكور','ডেকর'],
+'Tab':['السطح','টপ'],
+'Body':['الهيكل','বডি'],
+'Decor':['الديكور','ডেকর'],
+'Board':['لوح','বোর্ড'],
+'BOX':['طرد','বক্স'],
+/* ---- roles and names ---- */
+'Cutting supervisor':['مشرف القص','কাটিং সুপারভাইজার'],
+'Production team':['فريق الإنتاج','প্রোডাকশন টিম'],
+'PKG wrapping':['تغليف البكج','প্যাকেজ র‍্যাপিং'],
+'Supervisor · Admin':['مشرف · إدارة','সুপারভাইজার · অ্যাডমিন'],
+'Supervisor':['مشرف','সুপারভাইজার'],
+'IMRAN':['عمران','ইমরান'],'MUHEEM':['مهيم','মুহিম'],'DIYAA':['ضياء','দিয়া'],'SUHAIL':['سهيل','সুহাইল'],
+'ABU AL-BASHAR':['أبو البشر','আবুল বাশার'],'FAHIM':['فهيم','ফাহিম'],'ARMAN':['أرمان','আরমান'],'MIZAN':['ميزان','মিজান'],
+'MUBTASIM':['مبتسم','মুবতাসিম'],'RAMI':['رامي','রামি'],'NAWAZ':['نواس','নাওয়াজ'],
+'(me)':['(أنا)','(আমি)'],
+/* ---- colours ---- */
+'Brown':['بني','ব্রাউন'],'Black':['أسود','ব্ল্যাক'],'Grey':['رمادي','গ্রে'],'White':['أبيض','হোয়াইট'],
+'Caramel':['كراميل','ক্যারামেল'],'Wooden Beige':['بيج خشبي','উডেন বেজ'],
+'BROWN':['بني','ব্রাউন'],'BLACK':['أسود','ব্ল্যাক'],'GREY':['رمادي','গ্রে'],'WHITE':['أبيض','হোয়াইট'],
+'CARAMEL':['كراميل','ক্যারামেল'],'WOODEN BEIGE':['بيج خشبي','উডেন বেজ'],'WHITE MARBLE':['رخام أبيض','সাদা মার্বেল'],
+'BLACK MARBLE':['رخام أسود','কালো মার্বেল'],'TRAVERTINE':['ترافرتين','ট্র্যাভার্টিন'],
+/* ---- cities ---- */
+'Riyadh':['الرياض','রিয়াদ'],'Jeddah':['جدة','জেদ্দা'],'Makkah':['مكة','মক্কা'],'Madinah':['المدينة','মদিনা'],'Dammam':['الدمام','দাম্মাম'],
+'Taif':['الطائف','তায়েফ'],'Khobar':['الخبر','খোবার'],'Dhahran':['الظهران','দাহরান'],'Hofuf':['الهفوف','হুফুফ'],'Al Hofuf':['الهفوف','হুফুফ'],
+'Al Hassa':['الأحساء','আল-হাসা'],'Kharj':['الخرج','খারজ'],'Al-Kharj':['الخرج','খারজ'],'Yanbu':['ينبع','ইয়ানবু'],'Bisha':['بيشة','বিশা'],
+'Arar':['عرعر','আরার'],'Najran':['نجران','নাজরান'],'Tabuk':['تبوك','তাবুক'],'Ras Tanura':['رأس تنورة','রাস তানুরা'],'Al Uyaynah':['العيينة','আল-উয়াইনা'],
+'Al Jumum':['الجموم','আল-জুমুম'],'Al Burud':['البرود','আল-বুরুদ'],'Al Khatwa':['الخطوة','আল-খাতওয়া'],'Bahrah':['بحرة','বাহরা'],'As Sulayyil':['السليل','আস-সুলাইয়িল'],
+/* ---- order status / tags ---- */
+'NOT STARTED':['لم يبدأ','শুরু হয়নি'],'Not started':['لم يبدأ','শুরু হয়নি'],'In progress':['قيد التنفيذ','চলছে'],
+'READY':['جاهز','প্রস্তুত'],'Ready':['جاهز','প্রস্তুত'],'ON HOLD':['معلّق','স্থগিত'],'On hold':['معلّق','স্থগিত'],
+'TOFSEEL':['تفصيل','কাস্টম'],'PKG':['بكج','প্যাকেজ'],'MAKKAH':['مكة','মক্কা'],'MAKKAH DELIVERY':['توصيل مكة','মক্কা ডেলিভারি'],
+'ORDER':['الطلب','অর্ডার'],'BASE':['القاعدة','বেস'],'FULL':['كامل','পূর্ণ'],
+'Not scanned':['لم يُمسح','স্ক্যান হয়নি'],'Scanned':['تم مسحه','স্ক্যান হয়েছে'],'All':['الكل','সব'],
+/* ---- messages: titles ---- */
+'Task done':['تم تسجيل المسحة','স্ক্যান সেভ হয়েছে'],
+'All tasks done':['اكتملت كل المهام','সব কাজ শেষ'],
+'Already done':['مسحة مكررة','আগেই স্ক্যান হয়েছে'],
+'Wrong section':['قسم خاطئ','ভুল সেকশন'],
+'Wrong operation':['عملية خاطئة','ভুল অপারেশন'],
+'Choose your operation first':['اختر العملية أولًا','আগে অপারেশন বেছে নিন'],
+'Scan your ID card first':['امسح بطاقتك أولًا','আগে আপনার কার্ড স্ক্যান করুন'],
+'No ID card':['لا توجد بطاقة','কার্ড নেই'],
+'Unknown card':['بطاقة غير معروفة','অজানা কার্ড'],
+'Supervisor card only':['بطاقة المشرف فقط','শুধু সুপারভাইজার কার্ড'],
+'Unknown stage':['مرحلة غير معروفة','অজানা ধাপ'],
+'Not your stage':['ليست مرحلتك','আপনার ধাপ নয়'],
+'Not accepted':['لم يُقبل','গ্রহণ হয়নি'],
+'Not set up':['غير مفعّل','সেটআপ হয়নি'],
+'Camera blocked':['تعذّر فتح الكاميرا','ক্যামেরা চালু হয়নি'],
+'No code':['لا يوجد رمز','কোড পাওয়া যায়নি'],
+'Reading…':['جارٍ القراءة…','পড়া হচ্ছে…'],
+'Loading…':['جارٍ التحميل…','লোড হচ্ছে…'],
+'Updating…':['جارٍ التحديث…','আপডেট হচ্ছে…'],
+'Order not found':['الطلب غير موجود','অর্ডার পাওয়া যায়নি'],
+'BOLISA not found':['البوليصة غير موجودة','বোলিসা পাওয়া যায়নি'],
+'Board not found':['اللوح غير موجود','বোর্ড পাওয়া যায়নি'],
+'All boxes scanned':['تم مسح كل الطرود','সব বক্স স্ক্যান হয়েছে'],
+'All boxes are scanned ✓':['تم مسح كل الطرود ✓','সব বক্স স্ক্যান হয়েছে ✓'],
+'All orders are done ✓':['اكتملت كل الطلبات ✓','সব অর্ডার শেষ ✓'],
+'Loading both phones from the sheet…':['جارٍ تحميل الأجهزة من الجدول…','শিট থেকে দুই ফোন লোড হচ্ছে…'],
+'No notifications':['لا توجد إشعارات','কোনো নোটিফিকেশন নেই'],
+'Notifications':['الإشعارات','নোটিফিকেশন'],
+'No records':['لا توجد سجلات','কোনো রেকর্ড নেই'],
+'Nothing done yet':['لا شيء مكتمل بعد','এখনও কিছু শেষ হয়নি'],
+'Nothing scanned yet':['لا شيء ممسوح بعد','এখনও কিছু স্ক্যান হয়নি'],
+'No orders here':['لا توجد طلبات هنا','এখানে কোনো অর্ডার নেই'],
+'Scans & work times':['المسحات وأوقات العمل','স্ক্যান ও কাজের সময়'],
+'Scans &amp; work times':['المسحات وأوقات العمل','স্ক্যান ও কাজের সময়'],
+/* ---- admin ---- */
+'Orders':['الطلبات','অর্ডার'],'Assign':['التوزيع','বণ্টন'],'Quick Scan':['مسح سريع','দ্রুত স্ক্যান'],
+'Active cycle':['الدورة الحالية','চলমান সাইকেল'],'All cycles':['كل الدورات','সব সাইকেল'],'Cycle':['الدورة','সাইকেল'],
+'Change password':['تغيير كلمة المرور','পাসওয়ার্ড বদলান'],'Password':['كلمة المرور','পাসওয়ার্ড'],
+'Current password':['كلمة المرور الحالية','বর্তমান পাসওয়ার্ড'],'New password':['كلمة المرور الجديدة','নতুন পাসওয়ার্ড'],
+'New password again':['تأكيد كلمة المرور الجديدة','নতুন পাসওয়ার্ড আবার'],
+'The new password is saved on this phone only.':['يُحفظ التغيير على هذا الجهاز فقط.','নতুন পাসওয়ার্ড শুধু এই ফোনে সেভ হয়।'],
+'Search order':['ابحث برقم الطلب','অর্ডার নম্বর খুঁজুন'],
+'Search order number':['ابحث برقم الطلب','অর্ডার নম্বর খুঁজুন'],
+'Filter by cycle':['تصفية حسب الدورة','সাইকেল অনুযায়ী ফিল্টার'],
+'Refresh':['تحديث','রিফ্রেশ'],'Select all':['تحديد الكل','সব বেছে নিন'],
+'No default · any worker':['بدون افتراضي · أي موظف','ডিফল্ট নেই · যে কেউ'],
+'default':['افتراضي','ডিফল্ট'],
+'Default stages: each worker sees his stages first in his list. This is not a lock · any worker can still scan any stage, and the scan is saved with his name. Changes apply after Save.':['المراحل الافتراضية تظهر أولًا في قائمة كل موظف. هذا ليس قفلًا: أي موظف يستطيع مسح أي مرحلة وتُحفظ المسحة باسمه. التغييرات تُطبَّق بعد الحفظ.','ডিফল্ট ধাপ প্রতিটি কর্মীর তালিকায় আগে দেখায়। এটা তালা নয়: যে কেউ যেকোনো ধাপ স্ক্যান করতে পারে, স্ক্যান তার নামে সেভ হয়। সেভ করার পর পরিবর্তন কার্যকর হয়।'],
+'Defaults loaded · tap Save':['تم تحميل الافتراضي · اضغط حفظ','ডিফল্ট লোড হয়েছে · সেভ চাপুন'],
+'Password changed on this phone':['تم تغيير كلمة المرور على هذا الجهاز','এই ফোনে পাসওয়ার্ড বদলেছে'],
+'Wrong password':['كلمة المرور خاطئة','ভুল পাসওয়ার্ড'],
+'Current password is wrong':['كلمة المرور الحالية خاطئة','বর্তমান পাসওয়ার্ড ভুল'],
+'New password: at least 6 characters':['كلمة المرور الجديدة: 6 أحرف على الأقل','নতুন পাসওয়ার্ড: কমপক্ষে ৬ অক্ষর'],
+'The two new passwords are not the same':['كلمتا المرور الجديدتان غير متطابقتين','দুটি নতুন পাসওয়ার্ড মেলেনি'],
+'Too many tries · wait a little':['محاولات كثيرة · انتظر قليلًا','অনেকবার চেষ্টা · একটু অপেক্ষা করুন'],
+'Could not check the password':['تعذّر التحقق من كلمة المرور','পাসওয়ার্ড যাচাই করা যায়নি'],
+'Could not load the orders':['تعذّر تحميل الطلبات','অর্ডার লোড করা যায়নি'],
+'Could not save':['تعذّر الحفظ','সেভ করা যায়নি'],
+'Could not save on this phone':['تعذّر الحفظ على هذا الجهاز','এই ফোনে সেভ করা যায়নি'],
+'No internet · could not load':['لا يوجد إنترنت · تعذّر التحميل','ইন্টারনেট নেই · লোড হয়নি'],
+'No internet · not saved':['لا يوجد إنترنت · لم يُحفظ','ইন্টারনেট নেই · সেভ হয়নি'],
+'Admin works only from the https app link':['الإدارة تعمل من رابط التطبيق فقط','অ্যাডমিন শুধু অ্যাপ লিংক থেকে কাজ করে'],
+'The owner page needs the app link':['صفحة الإدارة تحتاج رابط التطبيق','অ্যাডমিন পেজের জন্য অ্যাপ লিংক লাগবে'],
+'ORDER or BASE?':['الطلب أم القاعدة؟','অর্ডার না বেস?'],
+'The two stickers have the same code · tap the word printed on the sticker':['الملصقان لهما نفس الرمز · اضغط الكلمة المطبوعة على الملصق','দুটি স্টিকারে একই কোড · স্টিকারে ছাপা শব্দটি চাপুন'],
+'ORDER · Body cutting':['الطلب · قص الهيكل','অর্ডার · বডি কাটিং'],
+'BASE · Base cutting':['القاعدة · قص القاعدة','বেস · বেস কাটিং'],
+'Removed. Now scan the right code.':['تم الحذف. امسح الرمز الصحيح الآن.','মুছে গেছে। এবার সঠিক কোড স্ক্যান করুন।'],
+'Not cut yet · out of NOV.09 (03/12/2026)':['لم يُقص بعد · خارج NOV.09 (03/12/2026)','এখনও কাটা হয়নি · NOV.09 (03/12/2026) এর বাইরে'],
+'No code under your finger':['لا يوجد رمز تحت إصبعك','আঙুলের নিচে কোনো কোড নেই'],
+'Code inside the square · ':['الرمز داخل المربع · ','কোড বর্গের ভেতরে · '],
+'Point the camera at the code · ':['وجّه الكاميرا نحو الرمز · ','ক্যামেরা কোডের দিকে ধরুন · '],
+'Loading…':['جارٍ التحميل…','লোড হচ্ছে…'],
+'Test':['تجربة','টেস্ট'],
+/* ---- days ---- */
+'Sun':['الأحد','রবি'],'Mon':['الاثنين','সোম'],'Tue':['الثلاثاء','মঙ্গল'],'Wed':['الأربعاء','বুধ'],'Thu':['الخميس','বৃহস্পতি'],'Fri':['الجمعة','শুক্র'],'Sat':['السبت','শনি'],
+'today':['اليوم','আজ'],
+'Select':['تحديد','নির্বাচন'],
+'Start work':['بدء العمل','কাজ শুরু'],
+'Stop':['إنهاء','শেষ'],
+'Next':['التالي','পরবর্তী'],
+'Not':['لا','না'],
+'waiting':['بانتظار الإرسال','অপেক্ষায়'],
+'loading':['جارٍ التحميل','লোড হচ্ছে'],
+'updated':['آخر تحديث','আপডেট'],
+'left':['متبقي','বাকি'],
+'Left':['متبقي','বাকি'],
+'Open':['مفتوح','খোলা'],
+'OPEN':['مفتوح','খোলা'],
+'ADMIN':['الإدارة','অ্যাডমিন'],
+'Aramex':['أرامكس','আরামেক্স'],
+'BOLISA':['بوليصة','বোলিসা'],
+'WOOD CHECK':['فحص الأخشاب','কাঠ যাচাই'],
+'OPERATIONS':['العمليات','অপারেশন'],
+'Done today':['مسحات اليوم','আজকের স্ক্যান'],
+'Waybill':['البوليصة','বোলিসা'],
+'tasks done?':['المهام المنجزة','কাজ শেষ?'],
+'boards':['ألواح','বোর্ড'],
+'received':['تم استلام','রিসিভ'],
+'of':['من','/'],
+'by':['بواسطة','দ্বারা'],
+'(by':['(بواسطة','(দ্বারা'],
+'Cycle ':['الدورة ','সাইকেল ']
+};
+/* sentences with changing parts: [regex, arabic, bengali] · ~N = translate group N too · $N = copy group N */
+var MT_R=[
+[/^(\d+) update\(s\) saved on this phone · sending when online$/,'$1 تحديث محفوظ على الجهاز · يُرسل عند توفر الإنترنت','$1টি আপডেট এই ফোনে সেভ আছে · ইন্টারনেট এলে পাঠানো হবে'],
+[/^(\d+) \/ (\d+) tasks · Next: (.+)$/,'$1 / $2 مهمة · التالي: ~3','$1 / $2 কাজ · পরবর্তী: ~3'],
+[/^(\d+) \/ (\d+) tasks · All tasks done$/,'$1 / $2 مهمة · اكتملت كلها','$1 / $2 কাজ · সব শেষ'],
+[/^(\d+) \/ (\d+) tasks$/,'$1 / $2 مهمة','$1 / $2 কাজ'],
+[/^(\d+) \/ (\d+) stage scans$/,'$1 / $2 مسحة','$1 / $2 স্ক্যান'],
+[/^(\d+) orders · (\d+) \/ (\d+) stage scans · loading…$/,'$1 طلب · $2 / $3 مسحة · جارٍ التحميل…','$1 অর্ডার · $2 / $3 স্ক্যান · লোড হচ্ছে…'],
+[/^(\d+) orders · (\d+) \/ (\d+) stage scans$/,'$1 طلب · $2 / $3 مسحة','$1 অর্ডার · $2 / $3 স্ক্যান'],
+[/^(\d+) orders · (\d+) ready$/,'$1 طلب · $2 جاهز','$1 অর্ডার · $2 প্রস্তুত'],
+[/^Cycle (\S+) · (\d+) orders$/,'الدورة $1 · $2 طلب','সাইকেল $1 · $2 অর্ডার'],
+[/^(\d+) left$/,'متبقي $1','$1 বাকি'],
+[/^(\d+) default$/,'$1 افتراضي','$1 ডিফল্ট'],
+[/^(\d+) \/ (\d+) orders$/,'$1 / $2 طلب','$1 / $2 অর্ডার'],
+[/^\/ (\d+) orders$/,'/ $1 طلب','/ $1 অর্ডার'],
+[/^\/ (\d+) Pieces$/,'/ $1 قطعة','/ $1 পিস'],
+[/^\/ (\d+) tasks$/,'/ $1 مهمة','/ $1 কাজ'],
+[/^(.+) · (\d+) scans today$/,'~1 · $2 مسحة اليوم','~1 · আজ $2 স্ক্যান'],
+[/^Supervisor · (.+) · (\d+) scans today$/,'مشرف · ~1 · $2 مسحة اليوم','সুপারভাইজার · ~1 · আজ $2 স্ক্যান'],
+[/^Cutting supervisor · (\d+) scans today$/,'مشرف القص · $1 مسحة اليوم','কাটিং সুপারভাইজার · আজ $1 স্ক্যান'],
+[/^Scan BOLISA · by name only$/,'مسح بوليصة · بالاسم فقط','বোলিসা স্ক্যান · শুধু নাম দিয়ে'],
+[/^Start (\d\d:\d\d)$/,'البدء $1','শুরু $1'],
+[/^for (.+)$/,'لـ ~1','~1-এর জন্য'],
+[/^Next: (.+)$/,'التالي: ~1','পরবর্তী: ~1'],
+[/^Next:$/,'التالي:','পরবর্তী:'],
+[/^C(\d) (Not scanned|Scanned|All) (\d+)$/,'C$1 $3','C$1 $3'],
+[/^([A-Z]{1,3}\d?) (All|Not scanned|Scanned)$/,'$1 ~2','$1 ~2'],
+[/^(.+) is not registered in the app\.$/,'$1 غير مسجلة في التطبيق.','$1 অ্যাপে নিবন্ধিত নয়।'],
+[/^(.+) · only SUHAIL, MUHEEM and NAWAZ scan their card on this phone\.$/,'~1 · هذا الجهاز يقبل بطاقات سهيل ومهيم ونواس فقط.','~1 · এই ফোনে শুধু সুহাইল, মুহিম ও নাওয়াজের কার্ড চলে।'],
+[/^This stage code is not in the app\.$/,'رمز المرحلة غير موجود في التطبيق.','এই ধাপের কোড অ্যাপে নেই।'],
+[/^Tap your name on the home page and choose the operation\.$/,'اضغط اسمك في الصفحة الرئيسية ثم اختر العملية.','হোম পেজে আপনার নামে চাপ দিয়ে অপারেশন বেছে নিন।'],
+[/^Scan the ID card, choose the stage, then scan the stage code\.$/,'امسح البطاقة ثم اختر العملية ثم امسح رمز المرحلة.','কার্ড স্ক্যান করুন, অপারেশন বেছে নিন, তারপর ধাপের কোড স্ক্যান করুন।'],
+[/^Scan the ID card, then choose your operation\.$/,'امسح البطاقة ثم اختر العملية.','কার্ড স্ক্যান করুন, তারপর অপারেশন বেছে নিন।'],
+[/^Boards are received with the name of the card holder\.$/,'تُستلم الألواح باسم صاحب البطاقة.','বোর্ড কার্ডধারীর নামে রিসিভ হয়।'],
+[/^This code is (.+) \((\S+)\) · you chose (.+)\. Change the operation first\.$/,'هذا الرمز لعملية ~1 ($2) · أنت اخترت ~3. غيّر العملية أولًا.','এই কোড ~1 ($2) · আপনি বেছেছেন ~3। আগে অপারেশন বদলান।'],
+[/^(.+) · (\S+) is (.+) · (.+) chose (.+)\.$/,'$1 · $2 من عملية ~3 · ~4 اختار ~5.','$1 · $2 হলো ~3 · ~4 বেছেছেন ~5।'],
+[/^(.+) · (\S+) was not saved · scan the ID card first\.$/,'$1 · $2 لم تُحفظ · امسح البطاقة أولًا.','$1 · $2 সেভ হয়নি · আগে কার্ড স্ক্যান করুন।'],
+[/^(.+) · (\S+) was not saved · (.+) does PKG wrapping only\.$/,'$1 · $2 لم تُحفظ · ~3 يعمل في تغليف البكج فقط.','$1 · $2 সেভ হয়নি · ~3 শুধু প্যাকেজ র‍্যাপিং করেন।'],
+[/^Not (.+)'s job$/,'ليس من عمل ~1','এটা ~1 এর কাজ নয়'],
+[/^(.+) · PKG wrapping only$/,'~1 · تغليف البكج فقط','~1 · শুধু প্যাকেজ র‍্যাপিং'],
+[/^(.+) scans PKG wrapping only\. Choose another worker for (\S+)\.$/,'~1 يمسح تغليف البكج فقط. اختر موظفًا آخر لـ $2.','~1 শুধু প্যাকেজ র‍্যাপিং স্ক্যান করেন। $2 এর জন্য অন্য কর্মী বেছে নিন।'],
+[/^(\S+) belongs to (.+)$/,'$1 من مسؤولية ~2','$1 এর দায়িত্বে ~2'],
+[/^Wrong section · (.+)$/,'قسم خاطئ · ~1','ভুল সেকশন · ~1'],
+[/^(.+) Nothing was saved\.$/,'~1 لم يُحفظ شيء.','~1 কিছু সেভ হয়নি।'],
+[/^This is a stage code · scan it from Scan Operations\.$/,'هذا رمز مرحلة · امسحه من «مسح عملية».','এটা ধাপের কোড · «অপারেশন স্ক্যান» থেকে স্ক্যান করুন।'],
+[/^This is a waybill code · scan it from Scan BOLISA\.$/,'هذا رمز بوليصة · امسحه من «مسح بوليصة».','এটা বোলিসার কোড · «বোলিসা স্ক্যান» থেকে স্ক্যান করুন।'],
+[/^This is a wood board code · scan it from Wood check\.$/,'هذا رمز لوح · امسحه من «فحص الأخشاب».','এটা কাঠের বোর্ড কোড · «কাঠ যাচাই» থেকে স্ক্যান করুন।'],
+[/^This is not a stage code\.$/,'هذا ليس رمز مرحلة.','এটা ধাপের কোড নয়।'],
+[/^This is not a wood board barcode\.$/,'هذا ليس باركود لوح.','এটা কাঠের বোর্ডের বারকোড নয়।'],
+[/^This is not an Aramex waybill barcode\.$/,'هذا ليس باركود بوليصة أرامكس.','এটা আরামেক্স বোলিসার বারকোড নয়।'],
+[/^Waybill boxes are scanned from Scan BOLISA\.$/,'طرود البوليصة تُمسح من «مسح بوليصة».','বোলিসা বক্স «বোলিসা স্ক্যান» থেকে স্ক্যান হয়।'],
+[/^Waybill (\S+) is not in the running cycles\.$/,'البوليصة $1 ليست في الدورات الجارية.','বোলিসা $1 চলমান সাইকেলে নেই।'],
+[/^(\S+) is not in the running cycles\.$/,'$1 ليس في الدورات الجارية.','$1 চলমান সাইকেলে নেই।'],
+[/^All boxes of waybill (\S+) are scanned \((\d+) of (\d+)\)\.$/,'تم مسح كل طرود البوليصة $1 ($2 من $3).','বোলিসা $1 এর সব বক্স স্ক্যান হয়েছে ($3 এর মধ্যে $2)।'],
+[/^All boxes of (\S+) are scanned\.$/,'تم مسح كل طرود $1.','$1 এর সব বক্স স্ক্যান হয়েছে।'],
+[/^Board (\S+) is not in the wood list\.$/,'اللوح $1 ليس في قائمة الأخشاب.','বোর্ড $1 কাঠের তালিকায় নেই।'],
+[/^(.+) · (.+) · Board (\d+)\/(\d+)$/,'~1 · ~2 · لوح $3/$4','~1 · ~2 · বোর্ড $3/$4'],
+[/^(.+) · (.+) · (\d+)\/(\d+)  —  received (\d+) of (\d+) boards · (\S+)$/,'~1 · ~2 · $3/$4  —  تم استلام $5 من $6 لوح · $7','~1 · ~2 · $3/$4  —  $6 এর মধ্যে $5 বোর্ড রিসিভ · $7'],
+[/^This task was scanned before on this phone\.$/,'سبق تسجيل هذه المسحة على هذا الجهاز.','এই কাজ এই ফোনে আগেই স্ক্যান হয়েছে।'],
+[/^This task was scanned before\.$/,'سبق تسجيل هذه المسحة.','এই কাজ আগেই স্ক্যান হয়েছে।'],
+[/^Already saved on this phone · waiting for internet\.$/,'محفوظة على الجهاز · بانتظار الإنترنت.','এই ফোনে সেভ আছে · ইন্টারনেটের অপেক্ষায়।'],
+[/^Test mode · scanned before on this phone\.$/,'وضع التجربة · سبق مسحها على هذا الجهاز.','টেস্ট মোড · এই ফোনে আগেই স্ক্যান হয়েছে।'],
+[/^Test mode · saved on this phone only\.$/,'وضع التجربة · محفوظة على هذا الجهاز فقط.','টেস্ট মোড · শুধু এই ফোনে সেভ।'],
+[/^The bridge link is missing\. Ask the office\.$/,'رابط الاتصال غير موجود. اسأل المكتب.','সংযোগ লিংক নেই। অফিসকে জানান।'],
+[/^The dashboard refused this code \((.*)\)\.$/,'رفضت لوحة المتابعة هذا الرمز ($1).','ড্যাশবোর্ড এই কোড নেয়নি ($1)।'],
+[/^No internet\. Saved on this phone, it will be sent automatically\.$/,'لا يوجد إنترنت. حُفظت على الجهاز وستُرسل تلقائيًا.','ইন্টারনেট নেই। ফোনে সেভ আছে, নিজে থেকে পাঠানো হবে।'],
+[/^Could not reach the dashboard\. Saved on this phone, it will be sent automatically\.$/,'تعذّر الوصول إلى لوحة المتابعة. حُفظت على الجهاز وستُرسل تلقائيًا.','ড্যাশবোর্ডে পৌঁছানো যায়নি। ফোনে সেভ আছে, নিজে থেকে পাঠানো হবে।'],
+[/^Could not read an Aramex waybill\. Take the photo closer and sharp\.$/,'تعذّرت قراءة بوليصة أرامكس. صوّر من مسافة أقرب وبوضوح.','আরামেক্স বোলিসা পড়া যায়নি। কাছ থেকে পরিষ্কার ছবি তুলুন।'],
+[/^Could not read the QR\. Take the photo closer, flat and sharp\.$/,'تعذّرت قراءة الرمز. صوّر من مسافة أقرب ومستقيمة وبوضوح.','কোড পড়া যায়নি। কাছ থেকে, সোজা ও পরিষ্কার ছবি তুলুন।'],
+[/^The live camera does not work here\. Please take a photo of the QR\.(\s\(\w+\))?$/,'الكاميرا المباشرة لا تعمل هنا. التقط صورة للرمز.$1','লাইভ ক্যামেরা এখানে চলছে না। কোডের ছবি তুলুন।$1'],
+[/^The camera is not allowed for this page\. Allow it in the browser settings, or take a photo of the QR\.(\s\(\w+\))?$/,'الكاميرا غير مسموحة لهذه الصفحة. اسمح بها من إعدادات المتصفح، أو التقط صورة للرمز.$1','এই পেজে ক্যামেরার অনুমতি নেই। ব্রাউজার সেটিংসে অনুমতি দিন, অথবা কোডের ছবি তুলুন।$1'],
+[/^Live scanning works only from the scanner link in Chrome or Safari\. For now, take a photo of the QR\.(\s\(\w+\))?$/,'المسح المباشر يعمل من رابط الماسح في Chrome أو Safari فقط. الآن التقط صورة للرمز.$1','লাইভ স্ক্যান শুধু Chrome বা Safari-তে স্ক্যানার লিংক থেকে চলে। এখন কোডের ছবি তুলুন।$1'],
+[/^STARTED · (.+)$/,'بدأ العمل · ~1','কাজ শুরু · ~1'],
+[/^STOPPED · (.+)$/,'انتهى العمل · ~1','কাজ শেষ · ~1'],
+[/^Started work at (\d\d:\d\d)\.$/,'بدأ العمل الساعة $1.','কাজ শুরু হয়েছে $1 এ।'],
+[/^Already working · (.+)$/,'يعمل بالفعل · ~1','ইতিমধ্যে কাজ করছেন · ~1'],
+[/^(.+) started at (\d\d:\d\d)\.$/,'~1 بدأ الساعة $2.','~1 শুরু করেছেন $2 এ।'],
+[/^Start (\d\d:\d\d) · Stop (\d\d:\d\d)\.$/,'البدء $1 · الإنهاء $2.','শুরু $1 · শেষ $2।'],
+[/^✕ Mistake · Undo \((\d+)\)$/,'✕ خطأ · تراجع ($1)','✕ ভুল · বাতিল ($1)'],
+[/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · today$/,'~1 · اليوم','~1 · আজ']
+];
+/* tiny phrases inside longer text (applied last, word-bounded) */
+var MT_P=[['AWB piece','بوليصة · قطعة','বোলিসা · পিস'],['AWB','بوليصة','বোলিসা'],['Wood received','استلام اللوح','কাঠ রিসিভ']];
+/* ---- new screens (badge / home / More) ---- */
+MT_D['Employee card']=['بطاقة الموظف','কর্মী কার্ড'];
+MT_D['Scan your card to start work']=['امسح بطاقتك لبدء العمل','কাজ শুরু করতে আপনার কার্ড স্ক্যান করুন'];
+MT_D['Scan employee card']=['مسح بطاقة الموظف','কর্মী কার্ড স্ক্যান'];
+MT_D['What do you want to scan?']=['ماذا تريد أن تمسح؟','কী স্ক্যান করতে চান?'];
+MT_D['Start scanning']=['بدء المسح','স্ক্যান শুরু'];
+MT_D['Admin login']=['دخول الإدارة','অ্যাডমিন লগইন'];
+MT_D['App language']=['لغة التطبيق','অ্যাপের ভাষা'];
+MT_D['End session']=['إنهاء الجلسة','সেশন শেষ'];
+MT_D['📲 To install: tap Share ⎋, then Add to Home Screen']=['📲 للتثبيت: اضغط مشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية»','📲 ইনস্টল করতে: শেয়ার ⎋ চাপুন, তারপর «হোম স্ক্রিনে যোগ করুন»'];
+MT_D['Select what to scan, then tap the scan button below']=['اختر نوع المسح ثم اضغط «بدء المسح»','কী স্ক্যান করবেন বেছে নিন, তারপর «স্ক্যান শুরু» চাপুন'];
+MT_D['Days ›']=['الأيام ‹','দিন ›'];
+MT_D['←']=['→','←'];
+MT_D['← Back']=['→ رجوع','← ফিরুন'];
+MT_D['Choose operation first']=['اختر العملية أولًا','আগে অপারেশন বেছে নিন'];
+
+MT_D['Mistake']=['خطأ','ভুল'];MT_D['live']=['مباشر','লাইভ'];
+MT_P.push(['Grey','رمادي','গ্রে'],['Gray','رمادي','গ্রে'],['Navy','كحلي','নেভি'],['Pink','وردي','গোলাপি'],['Green','أخضر','সবুজ'],['Beige','بيج','বেজ'],['Cream','كريمي','ক্রিম']);
+
+MT_P.push(['(me)','(أنا)','(আমি)'],['by','بواسطة','দ্বারা'],['Supervisor · Admin','مشرف · إدارة','সুপারভাইজার · অ্যাডমিন']);
+
+MT_D['Point the camera at the code']=['وجّه الكاميرا نحو الرمز','ক্যামেরা কোডের দিকে ধরুন'];
+MT_D['Code inside the square']=['ضع الرمز داخل المربع','কোড বর্গের ভেতরে রাখুন'];
+
+/* 10/12/2026 live changes: every barcode only in its own place */
+MT_R.push(
+[/^This is an ID card · scan it from the ID card square on the home page\.$/,'هذه بطاقة موظف · امسحها من مربع البطاقة في الصفحة الرئيسية.','এটা কর্মী কার্ড · হোম পেজের কার্ড স্ক্যান অংশ থেকে স্ক্যান করুন।'],
+[/^This is an Aramex waybill · scan it from Scan BOLISA\.$/,'هذه بوليصة أرامكس · امسحها من «مسح بوليصة».','এটা আরামেক্স বোলিসা · «বোলিসা স্ক্যান» থেকে স্ক্যান করুন।'],
+[/^This is a task code · scan it from Scan Operations\.$/,'هذا رمز مهمة · امسحه من «مسح عملية».','এটা কাজের কোড · «অপারেশন স্ক্যান» থেকে স্ক্যান করুন।'],
+[/^This is not an ID card\.$/,'هذه ليست بطاقة موظف.','এটা কর্মী কার্ড নয়।'],
+[/^(.+) Here only the ID card is read\.$/,'~1 هنا تُقرأ بطاقة الموظف فقط.','~1 এখানে শুধু কর্মী কার্ড পড়া হয়।'],
+[/^This task is already done in the sheet\.$/,'هذه المهمة منجزة مسبقًا في الجدول.','এই কাজ শিটে আগেই শেষ হয়েছে।']
+);
+MT_R.unshift([/^Wrong section · ID card$/,'قسم خاطئ · بطاقة الموظف','ভুল সেকশন · কর্মী কার্ড']);
+MT_D['ID CARD']=['بطاقة الموظف','কর্মী কার্ড'];
+
+/* MATEEN SCAN · language layer + new screens (AR / BN / EN). Does NOT touch the scan, queue, outbox or sheet logic of the app:
+   it only (1) translates the words on screen, (2) keeps «who sees what» (badge first, More menu, admin only for NAWAZ's card). */
+(function(){
+var L='ar';try{L=localStorage.getItem('lang')||'ar'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='ar';
+var X=L==='ar'?0:L==='bn'?1:-1,de=document.documentElement;
+de.lang=L;de.dir=L==='ar'?'rtl':'ltr';de.setAttribute('data-lang',L);
+var D=MT_D,R=MT_R,P=MT_P;
+/* ---------- translator ---------- */
+var PHL=[],PHM={},PHre=null,PHre2=null;
+(function(){Object.keys(D).forEach(function(k){if(k.length>=5&&/[A-Za-z]/.test(k)&&!PHM[k]){PHM[k]=D[k];PHL.push(k)}});
+ P.forEach(function(p){if(!PHM[p[0]]){PHM[p[0]]=[p[1],p[2]];PHL.push(p[0])}});
+ PHL.sort(function(a,b){return b.length-a.length});
+ function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+ PHre=new RegExp('(^|[^A-Za-z0-9])('+PHL.map(esc).join('|')+')(?![A-Za-z0-9])','g');
+ var L2=PHL.filter(function(k){return k.indexOf(' · ')>0});PHre2=L2.length?new RegExp('(^|[^A-Za-z0-9])('+L2.map(esc).join('|')+')(?![A-Za-z0-9])','g'):null})();
+function fill(t,m){return t.replace(/[$~](\d)/g,function(a,i){var g=m[+i]||'';return a.charAt(0)==='~'?tr(g):g})}
+function full(c){var e=D[c];if(e)return e[X];
+ for(var i=0;i<R.length;i++){var m=R[i][0].exec(c);if(m)return fill(R[i][1+X],m)}
+ return null}
+function phr(c){return c.replace(PHre,function(a,pre,k){var e=PHM[k];return pre+(e?e[X]:k)})}
+function segs(c){var a=c.split(' · '),o=[],i=0;
+ while(i<a.length){var done=false;for(var j=Math.min(a.length,i+7);j>i;j--){var y=full(a.slice(i,j).join(' · '));if(y!==null){o.push(y);i=j;done=true;break}}
+  if(!done){o.push(phr(a[i]));i++}}
+ return o.join(' · ')}
+function tr(s){if(X<0||!s)return s;var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),c=m[2],sep='';if(/\s·$/.test(c)){c=c.slice(0,-1).replace(/\s+$/,'');sep=' ·'}var o=c;if(!c||!/[A-Za-z]/.test(c))return s;
+ var r=full(c);
+ if(r===null){if(c.indexOf(' · ')>0){if(PHre2)c=c.replace(PHre2,function(a,pre,k){var q=PHM[k];return pre+(q?q[X]:k)});r=segs(c)}else r=phr(c)}
+ return r===o?s:m[1]+r+sep+m[3]}
+window.__MT={tr:tr,L:L,D:D};
+var ATTR=['placeholder','aria-label','title','alt'];
+function quiet(n){for(var s=n.nextSibling;s;s=s.nextSibling){if(s.nodeType===3){if(s.nodeValue.trim())return false}else if(s.nodeType===1&&(s.textContent||'').trim())return false}return true}
+function fixText(n){var v=n.nodeValue,t=tr(v);if(/\s·\s*$/.test(t)&&quiet(n))t=t.replace(/\s*·\s*$/,'');if(t!==v)n.nodeValue=t}
+function fixAttrs(e){for(var i=0;i<ATTR.length;i++){var v=e.getAttribute&&e.getAttribute(ATTR[i]);if(v){var t=tr(v);if(t!==v)e.setAttribute(ATTR[i],t)}}}
+function walk(n){if(n.nodeType===3){fixText(n);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==='SCRIPT'||t==='STYLE')return;fixAttrs(n);for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+if(X>=0){
+ var mo=new MutationObserver(function(ml){for(var i=0;i<ml.length;i++){var m=ml[i];
+   if(m.type==='characterData')fixText(m.target);
+   else if(m.type==='attributes')fixAttrs(m.target);
+   else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j])}});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+}
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function click(id){var e=$(id);if(e)e.click()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+var CARD=function(){try{var e=JSON.parse(localStorage.getItem('emp')||'null');var d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();return e&&e.d===k?e.c:null}catch(x){return null}};
+var ADMIN_CARDS={'MT-EMP-11':1};/* only NAWAZ's card (supervisor · admin) shows the admin door · the password is still asked */
+var IC={
+ scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M3 12h18"/></svg>',
+ rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>',
+ stg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>'
+};
+/* ---------- nav: Scan · Records · Stages · More  (Admin lives inside More) ---------- */
+(function(){var nb=$('nb');if(!nb)return;
+ var fab=$('nfab'),rec=$('nrec'),stg=$('nstg'),adm=$('admb'),hm=$('nhome');
+ fab.className='';fab.innerHTML=IC.scan+'<span>Scan</span>';fab.removeAttribute('aria-label');fab.classList.add('on');
+ rec.innerHTML=IC.rec+'<span>Records</span>';stg.innerHTML=IC.stg+'<span>Stages</span>';
+ var more=el('button');more.type='button';more.id='nmore';more.innerHTML=IC.more+'<span>More</span>';
+ adm.hidden=true;hm.hidden=true;adm.style.display='none';hm.style.display='none';
+ nb.innerHTML='';nb.appendChild(fab);nb.appendChild(rec);nb.appendChild(stg);nb.appendChild(more);nb.appendChild(adm);nb.appendChild(hm);
+ walk(nb)})();
+/* ---------- badge screen (before the card) ---------- */
+var home=$('home');
+var badge=el('div','badge','<button type="button" class="glb" id="glb" aria-label="App language">'+IC.globe+'</button>'
+ +'<div class="bgt"><b>Employee card</b><span>Scan your card to start work</span></div>'
+ +'<svg class="bgi" viewBox="0 0 240 300" fill="none" stroke="#6A4631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+ +'<path d="M96 6c4 22 8 36 24 56M144 6c-4 22-8 36-24 56" stroke-width="7" stroke="#CFC2A6"/><path d="M96 6c4 22 8 36 24 56M144 6c-4 22-8 36-24 56" stroke-width="2" stroke="#6A4631"/>'
+ +'<rect x="104" y="58" width="32" height="14" rx="4" fill="#F6F0E4"/>'
+ +'<rect x="40" y="70" width="160" height="214" rx="20" fill="#FBF7EE" stroke-width="3"/><rect x="48" y="78" width="144" height="198" rx="14"/>'
+ +'<path d="M96 102l12 18 12-18 12 18 12-18" stroke="#5B6B3B" stroke-width="3"/><path d="M92 100v32M148 100v32" stroke="#5B6B3B" stroke-width="3"/>'
+ +'<text x="120" y="152" text-anchor="middle" font-size="20" font-weight="800" fill="#6A4631" stroke="none" style="font-family:Alexandria,system-ui,sans-serif">MATEEN</text>'
+ +'<rect x="92" y="164" width="56" height="40" rx="6"/><circle cx="120" cy="178" r="7"/><path d="M104 198c2-8 8-11 16-11s14 3 16 11"/>'
+ +'<g stroke="#3A2A1E" stroke-width="2.4"><path d="M64 226v34M69 226v34M73 226v34M79 226v34M83 226v34M90 226v34M95 226v34M101 226v34M106 226v34M112 226v34M117 226v34M123 226v34M129 226v34M134 226v34M140 226v34M146 226v34M151 226v34M157 226v34M163 226v34M168 226v34M174 226v34"/></g></svg>'
+ +'<div class="bgb"><button type="button" class="bgbtn" id="bgbtn">'+IC.scan+'<span>Scan employee card</span></button></div>');
+home.insertBefore(badge,home.firstChild);walk(badge);
+$('bgbtn').addEventListener('click',function(){click('empb')});
+/* ---------- home: title, big start button, factory line-art ---------- */
+var hint=document.querySelector('.hint');
+if(hint)hint.setAttribute('data-h','1');
+var qs=el('div','qs','<h2 class="qt">What do you want to scan?</h2>');
+var tiles=document.querySelector('.tiles');home.insertBefore(qs,tiles);walk(qs);
+var art=el('div','art','<svg viewBox="0 0 360 120" fill="none" stroke="#7B6A55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+ +'<path d="M12 104h336"/><path d="M20 104V92h92v12M20 92V80h92v12M20 80V68h92v12M26 68V58h80v10"/><path d="M20 98h92M20 86h92M20 74h92"/>'
+ +'<path d="M126 104V74h200v30M126 80h200M140 74V60h172v14"/><path d="M180 60V36h26v24M193 36V22M186 22h14v6h-14z"/><path d="M193 60v14M186 80l14 0"/>'
+ +'<path d="M236 20c0 8 0 12 0 18M228 38h16l-8 10z"/><path d="M296 12v26M292 38h8"/>'
+ +'<path d="M134 104v-6M318 104v-6"/></svg>');
+home.appendChild(art);
+var go=el('button','bgo','<span>Start scanning</span>'+IC.scan);go.type='button';go.id='bgo';
+home.appendChild(go);walk(go);
+go.addEventListener('click',function(){click('nfab')});
+/* ---------- More ---------- */
+var more=el('section','full more');more.id='more';more.hidden=true;
+var LN=[['ar','العربية'],['bn','বাংলা'],['en','English']];
+function moreBuild(){var c=CARD(),adminOk=!!(c&&ADMIN_CARDS[c]);
+ more.innerHTML='<div class="sp"><div class="spt mh"><span class="mt">More</span></div><div class="mlist">'
+ +'<button type="button" class="mi" data-m="ntf"><i>'+IC.bell+'</i><span>Notifications</span></button>'
+ +(adminOk?'<button type="button" class="mi" data-m="adm"><i>'+IC.lock+'</i><span>Admin login</span></button>':'')
+ +'<div class="mi lang"><i>'+IC.globe+'</i><span>App language</span><div class="seg">'+LN.map(function(x){return '<button type="button" data-lg="'+x[0]+'"'+(x[0]===L?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
+ +(c?'<button type="button" class="mi end" data-m="end"><i>'+IC.out+'</i><span>End session</span></button>':'')
+ +'</div></div>';
+ walk(more)}
+document.body.insertBefore(more,$('stg'));
+function moreOpen(){moreBuild();more.hidden=false;document.body.classList.add('moreopen');navOn('nmore')}
+function moreClose(){more.hidden=true;document.body.classList.remove('moreopen');navOn('nfab')}
+function navOn(id){var nb=$('nb');Array.prototype.forEach.call(nb.children,function(b){b.classList.toggle('on',b.id===id)})}
+$('nmore').addEventListener('click',function(){if(more.hidden)moreOpen();else moreClose()});
+$('nfab').addEventListener('click',function(){if(!more.hidden)moreClose()},true);
+$('nrec').addEventListener('click',function(){if(!more.hidden)moreClose()},true);
+$('nstg').addEventListener('click',function(){if(!more.hidden)moreClose()},true);
+more.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-m],[data-lg]');if(!t)return;
+ var lg=t.getAttribute('data-lg');if(lg){try{localStorage.setItem('lang',lg)}catch(e){}location.reload();return}
+ var m=t.getAttribute('data-m');moreClose();
+ if(m==='hist')click('tdq');else if(m==='ntf')click('bell');else if(m==='adm')click('admb');
+ else if(m==='end'){var x=document.querySelector('#empb .ex');if(x)x.click()}});
+/* globe on the badge screen */
+$('glb').addEventListener('click',function(){var i=['ar','bn','en'].indexOf(L),n=['ar','bn','en'][(i+1)%3];try{localStorage.setItem('lang',n)}catch(e){}location.reload()});
+/* ---------- who sees what ---------- */
+function sync(){var b=$('empb'),on=!!(b&&b.classList.contains('on'));document.body.classList.toggle('nocard',!on);
+ var c=CARD();document.body.setAttribute('data-role',!c?'none':ADMIN_CARDS[c]?'admin':'sup')}
+sync();new MutationObserver(sync).observe($('empb'),{attributes:true,attributeFilter:['class']});
+/* every other full screen opened → More closes; back from a full screen → nav active returns to Scan */
+['stg','ntf','hist','prg','psd','adm','cam','res'].forEach(function(id){var s=$(id);if(!s)return;new MutationObserver(function(){if(!s.hidden&&!more.hidden)moreClose()}).observe(s,{attributes:true,attributeFilter:['hidden']})});
+document.title=tr(document.title);
+walk(document.body);
+})();
 
 </script>
 </body>
