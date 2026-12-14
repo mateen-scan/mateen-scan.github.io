@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .bt{flex:1;min-width:0}
 .abtn{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:700}
 .abtn svg{width:16px;height:16px}
-#hist{z-index:7}#adm{background:var(--ivory);color:var(--ink);direction:ltr;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#hist{z-index:7}body:has(#adm:not([hidden])) #nb{display:none!important}/* owner 14/12/2026: no bottom bar over the Admin page */#adm{background:var(--ivory);color:var(--ink);direction:ltr;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .adm{max-width:520px;margin:0 auto;padding:0 12px calc(70px + env(safe-area-inset-bottom,0px))}
 .ah{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--walnut);color:#fff}
 .ah .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);font-size:20px;flex:none;display:grid;place-items:center}
@@ -437,7 +437,7 @@ select option,select optgroup{color:#2B1D14!important;background:#fff!important;
 .qrun{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.qrun b{display:block;margin-bottom:8px;font-size:13.5px}.qrun .bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.qrun .bar i{display:block;height:100%;background:var(--olive,#75734B)}
 .ord.bk{position:relative}.ord.bk .oh{padding-left:52px}.qsel{position:absolute;left:12px;top:14px;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;z-index:1}.qsel.on{background:var(--olive,#75734B);border-color:var(--olive,#75734B)}.qsel.nil{border-color:transparent;color:var(--ok);background:transparent}
 </style>
-<script>/* MATEEN SCAN language: ar (default) · bn · en */(function(){var L='ar';try{L=localStorage.getItem('lang')||'ar'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='ar';var d=document.documentElement;d.lang=L;d.dir=L==='ar'?'rtl':'ltr';d.setAttribute('data-lang',L)})();</script>
+<script>/* MATEEN SCAN language: bn (default · owner 10/12/2026) · ar · en */(function(){var L='bn';try{L=localStorage.getItem('lang')||'bn'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='bn';var d=document.documentElement;d.lang=L;d.dir=L==='ar'?'rtl':'ltr';d.setAttribute('data-lang',L)})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 /* ===== MATEEN SCAN · new skin (cream · olive · brown) · AR/BN/EN ===== */
@@ -548,7 +548,7 @@ body{color:var(--tx);font-weight:600}
 .h2 .hm{display:flex;align-items:center;gap:12px;min-width:0}
 .h2 .hm img{height:52px;width:auto;flex:none}
 .h2 .hm b{font-size:28px;font-weight:800;color:var(--br);letter-spacing:0;white-space:nowrap}
-.h2 .hb{position:relative;width:46px;height:46px;display:grid;place-items:center;color:var(--br);flex:none}
+.h2 .hbs{display:flex;align-items:center;gap:2px}.hb{position:relative;width:46px;height:46px;display:grid;place-items:center;color:var(--br);flex:none}
 .h2 .hb svg{width:30px;height:30px}
 .h2 .hb i{position:absolute;top:2px;inset-inline-start:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#B5452B;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
 .h2 .hb i[hidden]{display:none}
@@ -1200,7 +1200,7 @@ $('pic').addEventListener('change',function(){var f=this.files&&this.files[0];if
 /* ===== admin · the owner page behind a password (owner 25/11/2026) =====
    All NOV.08 orders with what is done on the sheet (all phones) · any task can be marked done or undone by hand · all records · the password can be changed on this phone.
    Marks and undos go through the same bridge as the scans, with the device written as «ADMIN». Only a salted hash of the password is kept (never the password). */
-var ADM={"s":"7deb27eab4caa8db865a3afe4ed4ed01","h":"332c3150a7d864f418a9fc7332728a22ed208274cd22de1956b7355a663ad02a","n":150000},AD={on:false,tab:'orders',f:'all',sg:'all',sf:'todo',bk:false,sel:{},vis:[],run:null,q:'',open:null,rows:[],map:{},busy:{},at:0,fail:0,until:0,loading:false},hidAt=0,
+var ADM={"s":"7deb27eab4caa8db865a3afe4ed4ed01","h":"eaa13dcf73f359501305bf78c1fd83a7057ed573a091cc81c3fa131863b198c7","n":150000},AD={on:false,tab:'orders',f:'all',sg:'all',sf:'todo',bk:false,sel:{},vis:[],run:null,q:'',open:null,rows:[],map:{},busy:{},at:0,fail:0,until:0,loading:false},hidAt=0,
   LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   KEY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M13.5 9.5l2 2"/></svg>';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1523,7 +1523,7 @@ window.__MTX={SK:SK,GRP:GRP,STG:STG,EMP:EMP,curEmp:curEmp,curSel:curSel,grpOf:gr
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261210163106';
+var BUILD='20261214194203';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
@@ -1929,7 +1929,7 @@ Object.keys(A).forEach(function(k){MT_D[k]=A[k]})})();
 /* MATEEN SCAN · language layer + new screens (AR / BN / EN). Does NOT touch the scan, queue, outbox or sheet logic of the app:
    it only (1) translates the words on screen, (2) keeps «who sees what» (badge first, More menu, admin only for NAWAZ's card). */
 (function(){
-var L='ar';try{L=localStorage.getItem('lang')||'ar'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='ar';
+var L='bn';try{L=localStorage.getItem('lang')||'bn'}catch(e){}if(L!=='ar'&&L!=='bn'&&L!=='en')L='bn';
 var X=L==='ar'?0:L==='bn'?1:-1,de=document.documentElement;
 de.lang=L;de.dir=L==='ar'?'rtl':'ltr';de.setAttribute('data-lang',L);
 var D=MT_D,R=MT_R,P=MT_P;
@@ -1984,6 +1984,7 @@ var IC={
  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>'
 };
+/* owner 14/12/2026: admin password = admin123 on every phone (a password changed on a phone before is cleared once) */try{if(!localStorage.getItem('adm_r2')){localStorage.removeItem('adm');localStorage.setItem('adm_r2','1')}}catch(e){}
 /* ---------- nav: Scan · Records · Stages · More  (Admin lives inside More) ---------- */
 (function(){var nb=$('nb');if(!nb)return;
  var fab=$('nfab'),rec=$('nrec'),stg=$('nstg'),adm=$('admb'),hm=$('nhome');
@@ -2091,7 +2092,7 @@ home.insertBefore(bd,home.firstChild);
 $('glb2').addEventListener('click',function(){click('glb')});
 $('bgb2').addEventListener('click',function(){click('empb')});
 /* ============ home ============ */
-var h2=el('div','h2 line','<div class="hm"><img src="'+IMG.mark+'" alt=""><b>'+T('MATEEN SCAN')+'</b></div><button type="button" class="hb" id="hb2" aria-label="Notifications">'+I.bell+'<i id="hb2c" hidden>0</i></button>');
+var h2=el('div','h2 line','<div class="hm"><img src="'+IMG.mark+'" alt=""><b>'+T('MATEEN SCAN')+'</b></div><span class="hbs"><button type="button" class="hb" id="lockb" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><button type="button" class="hb" id="hb2" aria-label="Notifications">'+I.bell+'<i id="hb2c" hidden>0</i></button></span>');
 home.insertBefore(h2,home.firstChild);
 var sb=el('div','sb2','<div class="nm"><i></i><span id="sbn"></span></div><span class="vl"></span><button type="button" id="sbx">'+T('End session')+'</button>');
 home.appendChild(sb);
@@ -2101,6 +2102,8 @@ var td=el('div','td2','<span>'+T('Scans today')+'</span><span class="vl"></span>
 var fa=el('div','fact2','<img src="'+IMG.fact+'" alt="">');home.appendChild(fa);
 var q=$('queue');if(q)home.appendChild(q);
 $('hb2').addEventListener('click',function(){click('bell')});
+/* owner 14/12/2026: lock button beside the bell · asks the admin password (admin123), then opens the Admin page (cycle hero, Quick Scan, manual updates) */
+$('lockb').addEventListener('click',function(){click('admb')});
 $('sbx').addEventListener('click',function(){var x=document.querySelector('#empb .ex');if(x)x.click()});
 td.addEventListener('click',function(){click('tdq')});
 function mirror(){var n=document.querySelector('#empb b'),s=$('sbn');if(n&&s)s.textContent=n.textContent;
