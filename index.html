@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .bt{flex:1;min-width:0}
 .abtn{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:700}
 .abtn svg{width:16px;height:16px}
-#hist{z-index:7}body:has(#adm:not([hidden])) #nb{display:none!important}/* owner 14/12/2026: no bottom bar over the Admin page */#adm{background:var(--ivory);color:var(--ink);direction:ltr;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body:has(#adm:not([hidden])) #hist{z-index:8}body:has(#adm:not([hidden])) #nb{display:none!important}/* owner 14/12/2026: no bottom bar over the Admin page */#adm{background:var(--ivory);color:var(--ink);direction:ltr;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .adm{max-width:520px;margin:0 auto;padding:0 12px calc(70px + env(safe-area-inset-bottom,0px))}
 .ah{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--walnut);color:#fff}
 .ah .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);font-size:20px;flex:none;display:grid;place-items:center}
@@ -564,7 +564,7 @@ body.nocard #nb{display:none!important}
 .badge2 .bt2 h1{margin:0;font-size:40px;font-weight:800;color:var(--br);line-height:1.2}
 .badge2 .bt2 p{margin:12px 0 0;font-size:21px;font-weight:700;color:var(--tx)}
 .badge2 .cardart{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:14px 26px}
-.badge2 .cardart img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.badge2 .cardart img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}/* owner 15/12/2026: smaller card picture + space above the button */.badge2 .cardart{padding:10px 48px 26px}.badge2 .cardart img{max-height:min(46vh,400px);max-width:min(78vw,340px)}.badge2 .bgb2{margin-top:auto;padding-top:6px}
 .badge2 .bgb2{padding:0 14px}
 .bigb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;padding:0 24px;border-radius:14px;background:var(--ol);color:#fff;font-weight:800;font-size:24px}
 .bigb svg{width:34px;height:34px;flex:none}
@@ -587,7 +587,7 @@ body.nocard #nb{display:none!important}
 #home .tile .ti svg{width:60px;height:60px;stroke-width:1.9}
 #home .tile .ti img{width:76px;height:auto;mix-blend-mode:multiply}
 #home .tile .tt{order:1;flex:1;min-width:0}
-#home .tile .tt b{font-size:30px;font-weight:800;color:var(--br);line-height:1.2}
+#home .tile .tt b{font-size:clamp(21px,6.2vw,28px);font-weight:800;color:var(--br);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}/* owner 15/12/2026: one line in every language */.pgc.arc{opacity:.72}
 #home .tile .tt em,#home .tile .tgo{display:none!important}
 #home .tile.main{background:var(--ol);border-color:var(--ol);color:#fff;box-shadow:none}
 #home .tile.main .ti{color:#fff}#home .tile.main .tt b{color:#fff}
@@ -1444,12 +1444,13 @@ function progPaint(){var D={},n=0,d=0;
   PDI={};ROWS.slice().sort(function(a,b){return Date.parse(a.t)-Date.parse(b.t)}).forEach(function(r){var m=D[r.order]=D[r.order]||{},q=PDI[r.order]=PDI[r.order]||{};if(r.status==='done'){m[r.stage]=1;q[r.stage]={t:Date.parse(r.t),w:r.w,by:r.by}}});PD=D;
   if(!ROWS.length&&DONE&&DONE.d)D=DONE.d;
   var CYS=[],CS={};ORD.forEach(function(o){var c=CS[o.cy];if(!c){c=CS[o.cy]={o:0,n:0,d:0};CYS.push(o.cy)}c.o++;o.ap.forEach(function(s){c.n++;if(D[o.no]&&D[o.no][s])c.d++})});
+  /* owner 15/12/2026: open cycles first (by date), finished cycles last as archive */CYS=CYS.filter(function(c){return CS[c].d<CS[c].n||!CS[c].n}).sort(function(a,b){return cyKey(a)-cyKey(b)}).concat(CYS.filter(function(c){return CS[c].n&&CS[c].d>=CS[c].n}).sort(function(a,b){return cyKey(b)-cyKey(a)}));
   if(!PGC||!CS[PGC]){PGC=CYS[CYS.length-1];for(var ci=0;ci<CYS.length;ci++)if(CS[CYS[ci]].d<CS[CYS[ci]].n){PGC=CYS[ci];break}}
   var OC=CO();
   var CUTI={C1:0,C2:1,C3:2};/* cutting % by boards, like the centre */
   function pc(k){var need=0,ok=0,B=0,Bd=0;OC.forEach(function(o){var st=k[1].filter(function(s){return o.ap.indexOf(s)>=0});if(!st.length)return;need++;var bi=CUTI[k[0]],bb=bi==null?0:((o.bd||[])[bi]||0);B+=bb;if(st.every(function(s){return D[o.no]&&D[o.no][s]})){ok++;Bd+=bb}});return {p:CUTI[k[0]]!=null?(B?Math.round(Bd/B*100):0):(need?Math.round(ok*100/need):0),ok:ok,need:need}}
   $('prg').innerHTML='<div class="sp"><div class="spt"><button type="button" data-g="x" class="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span>Stages</span><span style="width:42px"></span></div>'
-   +CYS.map(function(c){var x=CS[c],p=x.n?Math.round(x.d*100/x.n):0;return '<div class="pgc'+(c===PGC?' on':'')+'" data-cy="'+esc(c)+'"><div class="r"><b>'+esc(c)+'</b><span>'+p+'%</span></div><div class="bar2"><i style="width:'+p+'%"></i></div><small>'+x.o+' orders · '+x.d+' / '+x.n+' stage scans'+(ROWS.length?'':' · loading…')+'</small></div>'}).join('')
+   +CYS.map(function(c){var x=CS[c],p=x.n?Math.round(x.d*100/x.n):0;var ar=x.n&&x.d>=x.n;return '<div class="pgc'+(c===PGC?' on':'')+(ar?' arc':'')+'" data-cy="'+esc(c)+'"><div class="r"><b>'+esc(c)+(ar?' ✓':'')+'</b><span>'+p+'%</span></div><div class="bar2"><i style="width:'+p+'%"></i></div><small>'+x.o+' orders · '+x.d+' / '+x.n+' stage scans'+(ROWS.length?'':' · loading…')+'</small></div>'}).join('')
    +PGR.map(function(g){return '<div class="sg2">'+g[0].toUpperCase()+'</div><div class="pgg">'+g[1].map(function(x){var k=skKey(x);if(!k)return '';var r=pc(k);return '<div class="pr" data-s="'+k[0]+'">'+ring(r.p)+'<b>'+k[0]+'</b><small>'+esc(k[2])+'</small><em><b>'+r.ok+'</b> / '+r.need+' orders</em></div>'}).join('')+'</div>'}).join('')+awbCard(D)+'</div>';
   $('prg').hidden=false}
 /* owner 05/12/2026: shipping gets its own red card, like an Aramex waybill */
@@ -1495,6 +1496,7 @@ $('prg').addEventListener('click',function(ev){var c=ev.target.closest&&ev.targe
 $('psd').addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('[data-q]');if(c)$('psd').hidden=true});
 /* owner 10/12/2026: «Days» left the home page · it opens from the Admin page only */
 function daysOpen(){histOpen();Promise.all([fetch(READ_API+'?rows=1').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rows)ROWS=RF(j.rows)}),fetch(READ_API+'?att=1').then(function(r){return r.json()}).then(function(a){if(a&&a.ok&&a.att)ATTROWS=a.att})].map(function(p){return p.catch(function(){})})).then(function(){if(!$('hist').hidden)histOpen()})}
+$('tdq').addEventListener('click',function(){daysOpen()});/* owner 15/12/2026: Records (bottom bar), Wood check › Log and More › Records open the records page again */
 $('hist').addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-h]');if(t)$('hist').hidden=true});
 window.__MTX={SK:SK,GRP:GRP,STG:STG,EMP:EMP,curEmp:curEmp,curSel:curSel,grpOf:grpOf,start:start,photo:photo,stgOpen:stgOpen,getSec:function(){return SEC},get stream(){return stream}};
 })();
@@ -1524,7 +1526,7 @@ window.__MTX={SK:SK,GRP:GRP,STG:STG,EMP:EMP,curEmp:curEmp,curSel:curSel,grpOf:gr
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261214194902';
+var BUILD='20261215131743';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
@@ -1995,6 +1997,9 @@ var IC={
  adm.hidden=true;hm.hidden=true;adm.style.display='none';hm.style.display='none';
  nb.innerHTML='';nb.appendChild(fab);nb.appendChild(rec);nb.appendChild(stg);nb.appendChild(more);nb.appendChild(adm);nb.appendChild(hm);
  walk(nb)})();
+/* owner 15/12/2026: the bottom bar always switches page · a page that is open (Stages, Records, Notifications, a stage, Wood check) closes first, and the tapped tab lights up */
+(function(){var P=['prg','hist','ntf','stg2','wd2'];function reset(ev){var id=this.id;P.forEach(function(p){var e=$(p);if(e&&!e.hidden)e.hidden=true});Array.prototype.forEach.call($('nb').children,function(b){b.classList.toggle('on',b.id===id)})}
+ ['nfab','nrec','nstg','nmore'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',reset,true)})})();
 /* ---------- badge screen (before the card) ---------- */
 var home=$('home');
 var badge=el('div','badge','<button type="button" class="glb" id="glb" aria-label="App language">'+IC.globe+'</button>'
