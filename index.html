@@ -1558,7 +1558,7 @@ window.__MTX={SK:SK,GRP:GRP,STG:STG,EMP:EMP,curEmp:curEmp,curSel:curSel,grpOf:gr
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261221091041';
+var BUILD='20261221164520';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
@@ -2142,6 +2142,8 @@ var q=$('queue');if(q)home.appendChild(q);
 $('hb2').addEventListener('click',function(){click('bell')});
 /* owner 14/12/2026: lock button beside the bell · asks the admin password (admin123), then opens the Admin page (cycle hero, Quick Scan, manual updates) */
 $('lockb').addEventListener('click',function(){click('admb')});
+/* owner 21/12/2026: the admin page has its own link · mateen-scan.github.io/admin/ (→ /#admin) opens the app straight on the admin lock (same page, same data) · for the Mateen Factory plan */
+(function(){function go(){if(location.hash==='#admin'){document.title='Mateen Admin';setTimeout(function(){if($('adm').hidden)click('admb')},250)}}go();window.addEventListener('hashchange',go)})();
 $('sbx').addEventListener('click',function(){var x=document.querySelector('#empb .ex');if(x)x.click()});
 td.addEventListener('click',function(){click('tdq')});
 function mirror(){var n=document.querySelector('#empb b'),s=$('sbn');if(n&&s)s.textContent=n.textContent;
