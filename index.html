@@ -887,7 +887,7 @@ function testMode(){return !gas()&&API.indexOf('https://')!==0}
 function send(p){var ce=curEmp(),fo=forOf(p),dev=(ce?(p.st==='RC'?ce+' '+EMP[ce][0]+' · ':fo+' '+EMP[fo][0]+' · '+(fo!==ce?'by '+ce+' '+EMP[ce][0]+' · ':'')):'')+(navigator.userAgent||'').slice(0,60);
   if(gas())return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(no).saveScan(p.code,dev)});
   if(API.indexOf('https://')!==0)return Promise.resolve({setup:true});
-  return fetch(API,{method:'POST',body:JSON.stringify({code:p.code,device:dev})}).then(function(r){return r.json()})}
+  return fetch(API,{method:'POST',body:JSON.stringify({code:p.code,device:dev,since:cutOf(p.no)})}).then(function(r){return r.json()})}
 function sendUndo(code){var dev=(navigator.userAgent||'').slice(0,60);
   if(gas())return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(no).undoScan(code,dev)});
   if(API.indexOf('https://')!==0)return Promise.resolve({ok:true});
@@ -1268,7 +1268,7 @@ function aqAdd(codes){var q=aqGet();codes.forEach(function(c){if(q.indexOf(c)<0)
 function aqPump(){if(AQ.on||testMode()||gas()||!API)return;var q=aqGet();if(!q.length){aqUi();return}AQ.on=1;aqUi();
   /* owner 15/12/2026 18:08: the sheet takes the whole list in ONE call (action 'batch') · 400 per call */
   var dev='ADMIN · '+(navigator.userAgent||'').slice(0,50),part=q.slice(0,400);
-  fetch(API,{method:'POST',body:JSON.stringify({action:'batch',codes:part,device:dev})}).then(function(r){return r.json()}).then(function(j){AQ.on=0;
+  fetch(API,{method:'POST',body:JSON.stringify({action:'batch',codes:part,device:dev,cut:cutMap(part)})}).then(function(r){return r.json()}).then(function(j){AQ.on=0;
       if(!(j&&j.ok&&j.results)){aqUi();setTimeout(aqPump,5000);return}
       var Q=aqGet();j.results.forEach(function(x){var c=String(x.code||'');var k=Q.indexOf(c);if(k<0)return;if(x.ok){Q.splice(k,1)}else{AQ.tr[c]=(AQ.tr[c]||0)+1;if(AQ.tr[c]>=3)Q.splice(k,1)}});
       part.forEach(function(c){var k=Q.indexOf(c);if(k>=0&&!j.results.some(function(x){return x.code===c}))Q.splice(k,1)});
@@ -1365,7 +1365,7 @@ function admApply(code,undo,dup){var p=parse(code),M=AD.map,R=AD.rows,i;
   if(DONE&&DONE.d){if(undo){if(DONE.d[p.no])delete DONE.d[p.no][p.st]}else{(DONE.d[p.no]=DONE.d[p.no]||{})[p.st]=1}ls('done',JSON.stringify(DONE))}
   clearTimeout(AD.sy);AD.sy=setTimeout(function(){if(AD.on)admLoad()},5000)}
 function admDo(code,undo){var p=parse(code);if(!p||AD.busy[code]||testMode()||gas())return;AD.busy[code]=1;admFill();var dev='ADMIN · '+(navigator.userAgent||'').slice(0,50);
-  fetch(API,{method:'POST',body:JSON.stringify(undo?{code:code,device:dev,action:'undo'}:{code:code,device:dev})}).then(function(r){return r.json()}).then(function(j){delete AD.busy[code];
+  fetch(API,{method:'POST',body:JSON.stringify(undo?{code:code,device:dev,action:'undo'}:{code:code,device:dev,since:cutOf(p.no)})}).then(function(r){return r.json()}).then(function(j){delete AD.busy[code];
     if(!(j&&j.ok)){toast('Not saved ('+(j&&j.err||'error')+')');admFill();return}
     if(undo){var L=slog(),i=active(L,code);if(i>=0&&L[i].s==='ok'){L[i].s='undone';if(new Date(L[i].t).toDateString()===new Date().toDateString())count(-1);ls('scanlog',JSON.stringify(L.slice(0,300)))}}
     admApply(code,undo,j.dup);admFill();toast((undo?'Undone · ':j.dup?'Already done · ':'Done · ')+code)},function(){delete AD.busy[code];admFill();toast('No internet · not saved')})}
@@ -1441,6 +1441,9 @@ else{var q=new URLSearchParams(location.search).get('c');if(q){history.replaceSt
 /* owner 05/12/2026: the Done today count is kept for every day · tap it to see how many scans were made each day (this phone, and all phones from the sheet) */
 /* owner 06/12/2026: same reading as the production centre · scans made on DEC.01 orders before 05/12/2026 19:17 (old cycle) do not count */
 var CUT={'DEC.01':Date.UTC(2026,11,5,16,17),'DEC.04':Date.UTC(2026,11,16,10,30)}/* owner 16/12/2026: DEC.04 counts only scans after it was loaded · 11892717541 re-cut moved from DEC.03, its old scans do not count */,CYOF={};ORD.forEach(function(o){CYOF[o.no]=o.cy});
+/* owner 21/12/2026: a cycle with a start time (CUT · e.g. DEC.04 re-cut 11892717541) ignores older scans here, so the sheet must ignore them too when it checks «already done» · the start time goes with every save */
+function cutOf(no){var c=CUT[CYOF[ALIAS[no]||no]];return c||undefined}
+function cutMap(L){var m={};L.forEach(function(c){var p=parse(c);if(p){var t=cutOf(p.no);if(t)m[p.no]=t}});return m}
 function RF(rows){rows.forEach(function(r){r.order=String(r.order==null?'':r.order).replace(/^'/,'').trim();r.order=ALIAS[r.order]||r.order;r.stage=String(r.stage||'').trim().toUpperCase();r.status=String(r.status||'').trim().toLowerCase()});return rows.filter(function(r){var c=CUT[CYOF[r.order]];if(!c)return true;var t=Date.parse(r.t);return !isNaN(t)&&t>=c})}
 var ROWS=[],ATTROWS=[],READ_API=API||'https://script.google.com/macros/s/AKfycbwRmVnZL-xQihVj-hjFLhSJwSIeQfMCfi2r6xUy6h_TSddMUIK0ePBHJ2Zd2-_3ylOVKw/exec';
 function dmy(k){var a=k.split('-');return ('0'+a[2]).slice(-2)+'/'+('0'+a[1]).slice(-2)+'/'+a[0]}
@@ -1555,7 +1558,7 @@ window.__MTX={SK:SK,GRP:GRP,STG:STG,EMP:EMP,curEmp:curEmp,curSel:curSel,grpOf:gr
   if(!standalone&&isIOS)ios.hidden=false;})();
 
 /* owner 05/12/2026: the app updates itself · on open and when it comes back to the screen it asks the server for the newest page; if it is newer it reloads at once */
-var BUILD='20261215180855';
+var BUILD='20261221091041';
 (function(){var busy=0;function chk(){if(busy||!navigator.onLine)return;busy=1;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){busy=0;var m=/var BUILD='(\d+)'/.exec(t);
     if(m&&m[1]!==BUILD&&+m[1]>+BUILD){var q=new URLSearchParams(location.search);q.set('b',m[1]);location.replace(location.pathname+'?'+q.toString())}}).catch(function(){busy=0})}
