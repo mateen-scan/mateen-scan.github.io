@@ -1477,7 +1477,7 @@ function progPaint(){var D={},n=0,d=0;
   PDI={};ROWS.slice().sort(function(a,b){return Date.parse(a.t)-Date.parse(b.t)}).forEach(function(r){var m=D[r.order]=D[r.order]||{},q=PDI[r.order]=PDI[r.order]||{};if(r.status==='done'){m[r.stage]=1;q[r.stage]={t:Date.parse(r.t),w:r.w,by:r.by}}});PD=D;
   if(!ROWS.length&&DONE&&DONE.d)D=DONE.d;
   var CYS=[],CS={};ORD.forEach(function(o){var c=CS[o.cy];if(!c){c=CS[o.cy]={o:0,n:0,d:0};CYS.push(o.cy)}c.o++;o.ap.forEach(function(s){c.n++;if(D[o.no]&&D[o.no][s])c.d++})});
-  /* owner 15/12/2026: open cycles first (by date), finished cycles last as archive */CYS=CYS.filter(function(c){return CS[c].d<CS[c].n||!CS[c].n}).sort(function(a,b){return cyKey(a)-cyKey(b)}).concat(CYS.filter(function(c){return CS[c].n&&CS[c].d>=CS[c].n}).sort(function(a,b){return cyKey(b)-cyKey(a)}));
+  CYS=CYS.filter(function(c){return (typeof ARCH_CY==='undefined'?[]:ARCH_CY).indexOf(c)<0});/* archived cycles hidden (02/01/2027) */ /* owner 15/12/2026: open cycles first (by date), finished cycles last as archive */CYS=CYS.filter(function(c){return CS[c].d<CS[c].n||!CS[c].n}).sort(function(a,b){return cyKey(a)-cyKey(b)}).concat(CYS.filter(function(c){return CS[c].n&&CS[c].d>=CS[c].n}).sort(function(a,b){return cyKey(b)-cyKey(a)}));
   if(!PGC||!CS[PGC]){PGC=CYS[CYS.length-1];for(var ci=0;ci<CYS.length;ci++)if(CS[CYS[ci]].d<CS[CYS[ci]].n){PGC=CYS[ci];break}}
   var OC=CO();
   var CUTI={C1:0,C2:1,C3:2};/* cutting % by boards, like the centre */
