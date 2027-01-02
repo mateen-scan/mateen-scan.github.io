@@ -1332,7 +1332,7 @@ function admView(){$('adm').innerHTML='<div class="adm"><div class="axh"><div cl
   admFill(true)}
 /* owner 10/12/2026: a finished cycle becomes ARCHIVE · it leaves the home header and the Admin opens on the newest open cycle; cycles sort by date (DEC.01 after NOV.10) */
 function cyKey(c){var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],m=M.indexOf(String(c).slice(0,3)),n=parseInt(String(c).slice(4),10)||0,late=ORD.some(function(o){return M.indexOf(String(o.cy).slice(0,3))>=8});if(late&&m<6)m+=12;return m*100+n}
-function cyList(){var C=[];ORD.forEach(function(o){if(C.indexOf(o.cy)<0)C.push(o.cy)});return C.sort(function(a,b){return cyKey(a)-cyKey(b)})}
+/* owner 02/01/2027: «ارشفها DEC.05 من جميع التطبيقات» — archived cycles (same list as the production centre) leave the cycle pickers; their orders still scan */var ARCH_CY=['NOV.10','DEC.00','DEC.01','DEC.02','DEC.03','DEC.04','DEC.05'];function cyList(){var C=[];ORD.forEach(function(o){if(C.indexOf(o.cy)<0&&ARCH_CY.indexOf(o.cy)<0)C.push(o.cy)});return C.sort(function(a,b){return cyKey(a)-cyKey(b)})}
 function cyFull(c,map){if(!map)return false;var O=ORD.filter(function(o){return o.cy===c&&!HOLD[o.no]});return O.length>0&&O.every(function(o){var D=map[o.no]||{};return o.ap.every(function(s){return D[s]})})}
 function cycPaint(){var e=$('cyc');if(!e||!e.firstChild)return;var m=DONE&&DONE.d,A=cyList().filter(function(c){return !(m&&cyFull(c,m))});e.firstChild.nodeValue=A.length?A.join(' · '):'All cycles done'}
 function admFill(full){var b=$('abody'),s=$('asub');if(!b||!AD.on)return;if(!AD.cyPick){var CL=cyList(),ac=CL.filter(function(c){return !(AD.at&&cyFull(c,AD.map))});AD.cy=ac.length?ac[ac.length-1]:CL[CL.length-1]}
